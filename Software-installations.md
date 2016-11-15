@@ -1,6 +1,6 @@
-### General software installations
-Modules required for quality trimming of reads (adapter contamination/read quality). 
+# General software installations
 
+### Modules required for quality trimming of reads.
 Install trimmomatic in your path (http://www.usadellab.org/cms/?page=trimmomatic). We will use the adapter databases available there to do adater trimming with scythe. Unzip binary (source may give difficulties) in your local directory:
 ```
 unzip Trimmomatic-Src-0.36.zip
@@ -29,6 +29,7 @@ Also install Fastqc binary from here: http://www.bioinformatics.babraham.ac.uk/p
 cd ./FastQC
 chmod 755 fastqc
 ```
+### Assembler modules
 Install Ray assembler (get latest version from https://github.com/sebhtml/Ray-Releases/). Make sure to have <code>openmpi</code> and <code>gcc</code> loaded. And add to path.
 ```
 cd 
@@ -37,6 +38,8 @@ cd Ray-2.3.1
 make
 cp Ray /home/user/bin
 ```
+### Module for random subsampling of fastq files/
+
 Install setqk for randomly subsampling fastq files.
 ```
 cd
@@ -45,4 +48,4 @@ cd seqtk
 make
 cp seqtk /home/user/bin
 ```
-Make sure to reconnect to the server in order to update your path.
+**IMPORTANT:** Make sure to reconnect to the server in order to update your path.
