@@ -40,7 +40,7 @@ cp Ray /home/user/bin
 ```
 ### Module for random subsampling of fastq files/
 
-Install setqk for randomly subsampling fastq files.
+Install setqk for randomly subsampling fastq files and add to path.
 ```
 cd
 git clone https://github.com/lh3/seqtk.git
