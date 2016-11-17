@@ -48,7 +48,7 @@ cd seqtk
 make
 cp seqtk /home/user/bin
 ```
-You can also install <code>khmer</code> in case you want to do digital normalization in case you have issues with co-assemblies (f.e., memory issues)
+You can also install <code>khmer</code> in case you want to do digital normalization or have issues with co-assemblies (f.e., memory issues)
 ```
 cd
 virtualenv khmerEnv
