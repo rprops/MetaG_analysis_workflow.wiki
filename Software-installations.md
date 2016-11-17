@@ -51,6 +51,7 @@ cp seqtk /home/user/bin
 You can also install <code>khmer</code> in case you want to do digital normalization or have issues with co-assemblies (f.e., memory issues)
 ```
 cd
+pip install virtualenv
 virtualenv khmerEnv
 source khmerEnv/bin/activate
 cd -
