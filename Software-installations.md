@@ -48,4 +48,11 @@ cd seqtk
 make
 cp seqtk /home/user/bin
 ```
-**IMPORTANT:** Make sure to reconnect to the server in order to update your path.
+You can also install <code>khmer</code> in case you want to do digital normalization in case you have issues with co-assemblies (f.e., memory issues)
+```
+cd
+virtualenv khmerEnv
+source khmerEnv/bin/activate
+cd -
+```
+**IMPORTANT:** Make sure to reconnect to the server or source in order to update your path.
