@@ -38,7 +38,7 @@ cd Ray-2.3.1
 make
 cp Ray /home/user/bin
 ```
-### Module for random subsampling of fastq files/
+### Module for random subsampling of fastq files
 
 Install setqk for randomly subsampling fastq files and add to path.
 ```
