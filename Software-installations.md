@@ -38,6 +38,10 @@ cd Ray-2.3.1
 make
 cp Ray /home/user/bin
 ```
+**IMPORTANT** Also install IDBA-UD (https://github.com/loneknightpy/idba) locally since the central module on flux will only process reads of up to 128 nt. So if you have 150 bp paired-end reads, a segmentation fault will occur. To circumvent this you will need to compile IDBA-UD locally, change the scr/sequence/short_sequence.h script as recommended [here] (http://i.cs.hku.hk/~alse/hkubrg/projects/idba_ud/)
+```
+
+```
 ### Module for random subsampling of fastq files
 
 Install setqk for randomly subsampling fastq files and add to path.
