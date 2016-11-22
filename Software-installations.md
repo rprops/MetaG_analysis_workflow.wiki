@@ -1,5 +1,7 @@
 # General software installations
 
+**IMPORTANT:** Make sure to reconnect to the server or <code> source .bash_profile</code> in order to update your path.
+
 ### Modules required for quality trimming of reads.
 Install trimmomatic in your path (http://www.usadellab.org/cms/?page=trimmomatic). We will use the adapter databases available there to do adater trimming with scythe. Unzip binary (source may give difficulties) in your local directory:
 ```
@@ -60,4 +62,11 @@ virtualenv khmerEnv
 source khmerEnv/bin/activate
 cd -
 ```
-**IMPORTANT:** Make sure to reconnect to the server or source in order to update your path.
+### CheckM
+```
+pip install checkm-genome --user
+```
+**IMPORTANT:** If it's been a while that you've used CheckM, update data files:
+```
+checkm data update
+```
