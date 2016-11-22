@@ -42,7 +42,13 @@ cp Ray /home/user/bin
 ```
 **IMPORTANT** Also install IDBA-UD (https://github.com/loneknightpy/idba) locally since the central module on flux will only process reads of up to 128 nt. So if you have 150 bp paired-end reads, a segmentation fault will occur. To circumvent this you will need to compile IDBA-UD locally, change the scr/sequence/short_sequence.h script as recommended [here] (http://i.cs.hku.hk/~alse/hkubrg/projects/idba_ud/)
 ```
-
+module load gcc
+./configure
+make
+# At this point you can change the scr/sequence/short_sequence.h script
+# After you changed it reconfigure and make
+./configure
+make
 ```
 ### Module for random subsampling of fastq files
 
