@@ -67,14 +67,7 @@ cd seqtk
 make
 cp seqtk /home/user/bin
 ```
-You can also install <code>khmer</code> in case you want to do digital normalization or have issues with co-assemblies (f.e., memory issues)
-```
-cd
-pip install virtualenv
-virtualenv khmerEnv
-source khmerEnv/bin/activate
-cd -
-```
+You can also install <code>BBmap</code> in case you want to do digital normalization or have issues with co-assemblies (f.e., memory issues): install from [here] (https://sourceforge.net/projects/bbmap/)
 ### CheckM
 ```
 pip install checkm-genome --user
