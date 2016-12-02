@@ -31,6 +31,13 @@ Also install Fastqc binary from here: http://www.bioinformatics.babraham.ac.uk/p
 cd ./FastQC
 chmod 755 fastqc
 ```
+Next to samtools also install bedtools:
+```
+wget https://github.com/arq5x/bedtools2/releases/download/v2.26.0/bedtools-2.26.0.tar.gz
+tar -zxvf bedtools-2.26.0.tar.gz
+cd bedtools2
+make
+```
 ### Assembler modules
 Install Ray assembler (get latest version from https://github.com/sebhtml/Ray-Releases/). Make sure to have <code>openmpi</code> and <code>gcc</code> loaded. And add to path.
 ```
