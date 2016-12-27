@@ -76,5 +76,6 @@ pip install checkm-genome --user
 ```
 checkm data update
 ```
-Phylosift for taxonomic classification of contigs/bins: find instructions [here] (https://github.com/gjospin/PhyloSift)
-For large assemblies, during the alignment memory limits may be exceeded of cmalign. To avoid this follow [these] (https://github.com/gjospin/PhyloSift/issues/213) guidelines.
+Phylosift for taxonomic classification of contigs/bins: find instructions [here] (https://github.com/gjospin/PhyloSift).
+
+**Notice** For large assemblies, during the alignment memory limits may be exceeded of cmalign. To avoid this follow [these] (https://github.com/gjospin/PhyloSift/issues/213) guidelines.
