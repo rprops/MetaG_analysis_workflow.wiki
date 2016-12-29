@@ -79,4 +79,4 @@ checkm data update
 ### Phylosift
 Phylosift for taxonomic classification of contigs/bins: find instructions [here] (https://github.com/gjospin/PhyloSift).
 
-**Notice** For large assemblies, during the alignment memory limits may be exceeded of cmalign. To avoid this follow [these] (https://github.com/gjospin/PhyloSift/issues/213) guidelines (the current memory limit for v1.0.1 is set at 2500Mb).
+**Notice** For large contigs, during the alignment memory limits may be exceeded of cmalign. To avoid this follow [these] (https://github.com/gjospin/PhyloSift/issues/213) guidelines (the current memory limit for v1.0.1 is set at 2500Mb).
