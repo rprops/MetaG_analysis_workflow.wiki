@@ -12,7 +12,7 @@ awk -F '\t' '{if($12=="Complete Genome") print $20}' assembly_summary.txt > asse
 ```
 #### Make a dir for data
 ```
-    mkdir GbBac
+mkdir GbBac
 ```
 #### Fetch data
 ```
