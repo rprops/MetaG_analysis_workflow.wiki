@@ -8,12 +8,18 @@ Binsanity does not handle large data sets well (at the moment), so we first need
 ```
 # Remove header
 tail -n +2 Coverage.tsv > Coverage_noheader.tsv
-# Trim assembly fasta to > 3kb (bbmap tool)
-
-# Select contigs of interest (>3kb) from the generated coverage file
 
 # Transform coverage profile
 transform-coverage-profile -c Coverage_noheader.tsv -t scale
+
+# Trim assembly fasta to > 3kb (bbmap tool)
+reformat.sh in=final_contigs_c10K.fa out=final_contigs_c10K_3000_filtered.fa minlength=3000
+
+# Generate contig list
+grep ">" final_contigs_c10K_3000.fa | sed "s/>//g" > contigs_id_3000_filtered.txt
+
+# Select contigs of interest (>3kb) from the generated coverage file
+grep -Ff contigs_id_1000_filtered.txt Coverage_noheader.x100.lognorm > test
 ```
 
 **NOTICE**: be aware that your sample names in the BAM files should be split by anything other than ".".
