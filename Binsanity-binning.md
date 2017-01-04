@@ -4,7 +4,7 @@ We opted here for the <code>Binsanity-wf</code> function since it automates the 
 
 In order to run Binsanity, we need to rescale the coverage file and parse it slightly differently.
 **IMPORTANT**  
-Binsanity does not handle large data sets well (at the moment), so we first need to reduce the size of the assembly fasta to contigs larger than 3kb, and trim the coverage file to only those contigs, before rescaling.
+Binsanity does not handle large data sets well ([recommended](https://github.com/edgraham/BinSanity/issues/8) < 100,000 contigs), so we first need to reduce the size of the assembly fasta to contigs larger than 3kb, and trim the coverage file to only those contigs, before rescaling.
 ```
 # Remove header
 tail -n +2 Coverage.tsv > Coverage_noheader.tsv
