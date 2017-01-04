@@ -15,6 +15,9 @@ transform-coverage-profile -c Coverage_noheader.tsv -t scale
 # Trim assembly fasta to > 3kb (bbmap tool)
 reformat.sh in=final_contigs_c10K.fa out=final_contigs_c10K_3000_filtered.fa minlength=3000
 
+# Quickly count number of contigs, to make sure you're below 100,000
+grep -c ">" final_contigs_c10K_3000_filtered.fa
+
 # Generate contig list
 grep ">" final_contigs_c10K_3000.fa | sed "s/>//g" > contigs_id_3000_filtered.txt
 
