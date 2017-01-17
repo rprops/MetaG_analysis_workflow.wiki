@@ -20,8 +20,8 @@ $ ./set_targets.sh /scratch/vdenef_fluxm/rprops/DESMAN/databases bacteria --fami
 
 From the manual: 
 
-*In the current release, the user can choose between six ranks (species to phylum):
---species (the default value), --genus, --family, --order, --class or --phylum.
+__In the current release, the user can choose between six ranks (species to phylum):
+--species (the default value), --genus, --family, --order, --class or --phylum.__
 
 Indeed, the strength of CLARK is to be able to classify quickly and accurately 
 metagenomic samples by using only one taxonomy rank. So as a general rule when 
