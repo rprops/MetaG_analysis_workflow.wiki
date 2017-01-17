@@ -5,7 +5,7 @@ tar xzf diamond-linux64.tar.gz
 ```
 
 ```
-module load prodigal python-anaconda2/201607 ncbi-blast
+module load prodigal python-anaconda2/201607 ncbi-blast R
 
 export NR_DMD=/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr.dmnd
 prodigal -i ../removed_1000/final_contigs_c10K_1000_filtered.fa -a final_contigs_c10K_1000_filtered.faa -d final_contigs_c10K_1000_filtered.fna  -f gff -p meta -o final_contigs_c10K_1000_filtered.gff
@@ -14,7 +14,18 @@ cd ..
 mkdir AssignTaxa
 cd AssignTaxa
 cp ../Annotate_gt1000/final_contigs_c10K_1000_filtered.faa .
-diamond blastp -p 32 -d $NR_DMD -q final_contigs_c10K_1000_filtered.faa -a final_contigs_c10K_1000_filtered > d.out
+diamond blastp -p 40 -d $NR_DMD -q final_contigs_c10K_1000_filtered.faa -a final_contigs_c10K_1000_filtered > d.out
 diamond view -a final_contigs_c10K_1000_filtered.daa -o final_contigs_c10K_1000_filtered_nr.m8
 
+DEF_DMP_FILE = "/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/gi_taxid_prot.dmp"
+DEF_LINE_FILE = "/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/all_taxa_lineage_notnone.tsv"
+
+python $DESMAN/scripts/Lengths.py -i final_contigs_gt1000_c10K.faa > final_contigs_gt1000_c10K.len
+python $DESMAN/scripts/ClassifyContigNR.py final_contigs_gt1000_c10K_nr.m8 final_contigs_gt1000_c10K.len -o final_contigs_gt1000_c10K_nr -l /mypath/all_taxa_lineage_notnone.tsv -g /mypath/gi_taxid_prot.dmp
+
+Filter.pl 8 < final_contigs_gt1000_c10K_nr_contigs.csv | grep -v "_6" | grep -v "None" > final_contigs_gt1000_c10K_nr_species.csv
+
+Validate.pl --cfile=../Concoct/clustering_gt1000.csv --sfile=final_contigs_gt1000_c10K_nr_species.csv --ffile=../contigs/final_contigs_c10K.fa --ofile=Taxa_Conf.csv
+
+ConfPlot.R -c Taxa_Conf.csv -o Taxa_Conf.pdf 
 ```
