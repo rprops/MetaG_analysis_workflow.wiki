@@ -1,7 +1,7 @@
-This is a gene based approach.  
-
 Source: https://github.com/chrisquince/DESMAN#taxa_assignment  
-Make sure to have Diamond installed (20,000x faster than regular blast)
+
+This is a gene based approach.  
+Make sure to have Diamond installed (20,000x faster than regular blast). For the binary version:  
 ```
 wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux64.tar.gz
 tar xzf diamond-linux64.tar.gz
