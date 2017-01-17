@@ -7,6 +7,7 @@ wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux
 tar xzf diamond-linux64.tar.gz
 ```
 
+Optional, is to use `-sensitive` or `--more-sensitive` flag on diamond command, which is better for aligning longer sequences.
 ```
 module load prodigal python-anaconda2/201607 ncbi-blast R
 
