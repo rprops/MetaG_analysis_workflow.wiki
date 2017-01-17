@@ -1,3 +1,5 @@
+This is a gene based approach.  
+
 Source: https://github.com/chrisquince/DESMAN#taxa_assignment  
 Make sure to have Diamond installed (20,000x faster than regular blast)
 ```
