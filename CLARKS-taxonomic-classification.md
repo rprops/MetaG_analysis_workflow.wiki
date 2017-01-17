@@ -1,8 +1,12 @@
 
-Go in directory of installed CLARKS version and run the following to download the NCBI/Refseq databases. Make sure to provide the link to where the databases should be stored (empty directory).
+Go in directory of installed CLARKS version and run the following to download the NCBI/Refseq databases. Make sure to provide the link to where the databases should be stored (empty directory). Unfortunately, everything has to be run from the CLARKS directory, so cd in there first.
 
 ```
-./set_targets.sh /scratch/vdenef_fluxm/rprops/DESMAN/databases bacteria --family
+cd /home/rprops/CLARKSCV1.2.3
+./set_targets.sh /scratch/vdenef_fluxm/rprops/DESMAN/databases bacteria --species
+./classify_metagenome.sh -O /scratch/vdenef_fluxm/rprops/DESMAN/metaG/data/contigs/removed_1000/final_contigs_c10K_1000_filtered.fa -R /scratch/vdenef_fluxm/rprops/DESMAN/metaG/data/contigs/CLARKS_tax_class/result_1000 -n 40
+./buildSpacedDB.sh
+./classify_metagenome.sh -O /scratch/vdenef_fluxm/rprops/DESMAN/metaG/data/contigs/removed_1000/final_contigs_c10K_1000_filtered.fa -R /scratch/vdenef_fluxm/rprops/DESMAN/metaG/data/contigs/CLARKS_tax_class/result_1000 --spaced -n 40 -m$
 ```
 __From the manual:__
 
