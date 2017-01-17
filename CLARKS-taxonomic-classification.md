@@ -19,6 +19,7 @@ $ ./set_targets.sh <DIR_DB/> bacteria viruses human --genus
 $ ./set_targets.sh /scratch/vdenef_fluxm/rprops/DESMAN/databases bacteria --family
 
 From the manual: 
+
 *In the current release, the user can choose between six ranks (species to phylum):
 --species (the default value), --genus, --family, --order, --class or --phylum.
 
