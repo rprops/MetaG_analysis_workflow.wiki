@@ -80,3 +80,10 @@ checkm data update
 Phylosift for taxonomic classification of contigs/bins: find instructions [here] (https://github.com/gjospin/PhyloSift).
 
 **Notice** For large assemblies with long contigs, during the alignment memory limits may be exceeded of cmalign. To avoid this follow [these] (https://github.com/gjospin/PhyloSift/issues/213) guidelines (the current memory limit for v1.0.1 is set at 2500Mb).
+
+### Diamond
+Required for fast blast searches.
+```
+wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux64.tar.gz
+tar xzf diamond-linux64.tar.gz
+```
