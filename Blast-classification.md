@@ -1,4 +1,4 @@
-Source: https://github.com/chrisquince/DESMAN#taxa_assignment
+Source: https://github.com/chrisquince/DESMAN#taxa_assignment  
 Make sure to have Diamond installed
 ```
 wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux64.tar.gz
