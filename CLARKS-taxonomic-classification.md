@@ -1,4 +1,4 @@
-Paper: http://biorxiv.org/content/early/2016/05/14/053462
+Paper: http://biorxiv.org/content/early/2016/05/14/053462  
 This is a genomic signature based approach.
 
 Go in directory of installed CLARKS version and run the following to download the NCBI/Refseq databases. Make sure to provide the link to where the databases should be stored (empty directory). Unfortunately, everything has to be run from the CLARKS directory, so cd in there first.
