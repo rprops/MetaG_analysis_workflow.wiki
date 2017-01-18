@@ -33,6 +33,7 @@ Required tab delimited file with first column NCBI taxon id and next ones taxono
 awk '{FS="\t"} !/^#/ {print $1} ' taxid_tax.txt > list
 awk '{FS="\t"} !/^#/ {print $6} ' assembly_summary.txt > tmp
 paste tmp assembly_summary.txt > assembly_summary_r.txt
+
 grep -Fwf list assembly_summary_r.txt > test
 
 awk '{FS="\t"} !/^#/ {print $20} '  test 
