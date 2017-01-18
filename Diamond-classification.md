@@ -9,6 +9,7 @@ tar xzf diamond-linux64.tar.gz
 Also download the NR database from NCBI and format it for diamond
 ```
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/gi_taxid_prot.dmp.gz
 diamond makedb --in nr.gz -d nr --threads 40
 ```
 
