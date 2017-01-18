@@ -37,5 +37,5 @@ tail -n +3 assembly_summary.txt > tmp2
 paste tmp tmp2 > assembly_summary_r.txt
 while read pat; do grep -w "^$pat" assembly_summary_r.txt; done < list > list2
 rm assembly_summary_r.txt tmp2 tmp list
-awk '{FS="\t"} !/^#/ {print $21} ' | sed -r 's|(ftp://ftp.ncbi.nlm.nih.gov/genomes/all/)(GCA_.+)|\1\2/\2_genomic.fna.gz|' > genomic_file
+awk '{FS="\t"} !/^#/ {print $21} ' list2 | sed -r 's|(ftp://ftp.ncbi.nlm.nih.gov/genomes/all/)(GCA_.+)|\1\2/\2_genomic.fna.gz|' > genomic_file
 ```
