@@ -29,8 +29,8 @@ cat GbBac/*.fna > all_complete_Gb_bac.fasta
 
 # Download genomes from EDI
 
-Required tab delimited file with first column NCBI taxon id and next ones taxonomic levels 'taxid_tax.txt'.
-'''
+Required tab delimited file with first column NCBI taxon id and next ones taxonomic levels `taxid_tax.txt`.
+```
 awk '{FS="\t"} !/^#/ {print $1} ' taxid_tax.txt > list
 awk '{FS="\t"} !/^#/ {print $6} ' assembly_summary.txt > tmp
 tail -n +3 assembly_summary.txt > tmp2
@@ -38,4 +38,4 @@ paste tmp tmp2 > assembly_summary_r.txt
 while read pat; do grep -w "^$pat" assembly_summary_r.txt; done < list > list2
 rm assembly_summary_r.txt tmp2 tmp list
 awk '{FS="\t"} !/^#/ {print $21} ' | sed -r 's|(ftp://ftp.ncbi.nlm.nih.gov/genomes/all/)(GCA_.+)|\1\2/\2_genomic.fna.gz|' > genomic_file
-'''
+```
