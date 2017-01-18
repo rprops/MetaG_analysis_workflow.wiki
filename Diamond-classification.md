@@ -6,9 +6,10 @@ Make sure to have Diamond installed (20,000x faster than regular blast). For the
 wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux64.tar.gz
 tar xzf diamond-linux64.tar.gz
 ```
-Also download the NR database from NCBI
+Also download the NR database from NCBI and format it for diamond
 ```
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
+diamond makedb --in nr.gz -d nr --threads 40
 ```
 
 Optional, is to use `-sensitive` or `--more-sensitive` flag on diamond command, which is better for aligning longer sequences.
