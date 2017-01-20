@@ -12,6 +12,23 @@ wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/gi_taxid_prot.dmp.gz
 diamond makedb --in nr.gz -d nr --threads 40
 ```
+Next make a taxlist to link to taxonomy
+```
+awk '{FS="\t"} !/^#/ {print $2} ' gi_taxid_prot.dmp | sort | uniq > taxid.list
+```
+
+https://www.ncbi.nlm.nih.gov/Taxonomy/TaxIdentifier/tax_identifier.cgi
+
+# Python way
+
+http://etetoolkit.org/download/
+
+
+
+
+
+
+
 
 Optional, is to use `-sensitive` or `--more-sensitive` flag on diamond command, which is better for aligning longer sequences.
 ```
