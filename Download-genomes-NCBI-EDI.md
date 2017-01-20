@@ -59,4 +59,9 @@ rm assembly_summary_r.txt tmp2 tmp list
 awk '{FS="\t"} !/^#/ {print $21} ' list2 > assembly_summary_complete_genomes.txt
 rm list2
 for next in $(cat assembly_summary_complete_genomes.txt); do wget -P GbBac "$next"/*genomic.fna.gz; done
+cd GbBac
+# remove rna and cds data
+rm *cds*
+rm *rna*
+cd ..
 ```
