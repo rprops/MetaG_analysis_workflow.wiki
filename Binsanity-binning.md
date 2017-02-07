@@ -19,7 +19,8 @@ reformat.sh in=final_contigs_c10K.fa out=final_contigs_c10K_3000_filtered.fa min
 grep -c ">" final_contigs_c10K_3000_filtered.fa
 
 # Generate contig list
-grep ">" final_contigs_c10K_3000.fa | sed "s/>//g" > contigs_id_3000_filtered.txt
+grep ">" final_contigs_c10K_3000.fa | awk '{print $1}' $1 | sed "s/>//g" > contigs_id_3000_filtered.txt
+
 
 # Select contigs of interest (>3kb) from the generated coverage file
 grep -Ff contigs_id_1000_filtered.txt Coverage_noheader.x100.lognorm > test
@@ -32,5 +33,5 @@ Make sure that the bam files are sorted and indexed!!!:
 
 ```
 Binsanity-profile -o idba-assembly --contigs ../contigs/contigs.id.txt -i ../contigs/final_contigs_c10K.fa -s ../Map --transform Scale
-Binsanity-wf -f ../contigs/-l final_contigs_c10K.fa -c idba-assembly.cov.x100.lognorm
+Binsanity-wf -f ../contigs/ -l final_contigs_c10K.fa -c idba-assembly.cov.x100.lognorm
 ```
