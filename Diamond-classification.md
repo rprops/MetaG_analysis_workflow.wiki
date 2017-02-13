@@ -13,11 +13,18 @@ wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/gi_taxid_prot.dmp.gz
 diamond makedb --in nr.gz -d nr --threads 40
 ```
 Next make a taxlist to link to taxonomy
+Clone [this](https://github.com/zyxue/ncbitax2lin) repository.
+Make sure to have <code>python-anaconda2/201607</code> loaded. 
 ```
-awk '{FS="\t"} !/^#/ {print $2} ' gi_taxid_prot.dmp | sort | uniq > taxid.list
+cd ncbitax2lin
+make
 ```
-
-https://www.ncbi.nlm.nih.gov/Taxonomy/TaxIdentifier/tax_identifier.cgi
+Then unzip the file and format it to tsv 
+```
+gunzip lineages.csv.gz
+cat lineages.csv | sed 's/,/\t/g' > lineages.tsv
+cut -f1,2,3,4,5,6,7,8 lineages.tsv > lineages_filtered.tsv
+```
 
 # Python way
 
