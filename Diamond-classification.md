@@ -10,6 +10,7 @@ Also download the NR database from NCBI and format it for diamond
 ```
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/gi_taxid_prot.dmp.gz
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/prot.accession2taxid.gz
 diamond makedb --in nr.gz -d nr --threads 40
 ```
 Next make a taxlist to link to taxonomy
