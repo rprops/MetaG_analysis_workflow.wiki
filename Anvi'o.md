@@ -1,7 +1,7 @@
 
 **For detailed documentation go [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)**
 
-First make sure that the headers of the assembly fasta is formatted correctly
+First make sure that the headers of the assembly fasta are formatted correctly
 ```
 anvi-script-reformat-fasta contig.fa -o contigs-fixed.fa -l 0 --simplify-names
 ```
