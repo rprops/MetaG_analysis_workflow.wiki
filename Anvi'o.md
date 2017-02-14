@@ -1,0 +1,34 @@
+
+**For detailed documentation go [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)**
+
+First make sure that the headers of the assembly fasta is formatted correctly
+```
+anvi-script-reformat-fasta contig.fa -o contigs-fixed.fa -l 0 --simplify-names
+```
+Then make an anvio database from your contigs 
+```
+anvi-gen-contigs-database -f contigs-fixed.fa -o contigs.db
+```
+Run HMMER for future potential analyses
+```
+anvi-run-hmms -c contigs.db --num-threads 20
+```
+Sort and index your mapped read files (can skip if you already did this before).
+```
+anvi-init-bam SAMPLE-raw_16.bam -o SAMPLE_16.bam
+anvi-init-bam SAMPLE-raw_17.bam -o SAMPLE_17.bam
+```
+Profile your mapped reads
+```
+anvi-profile -i SAMPLE_17.bam -c contigs.db --min-contig-length 1000 --output-dir SAMPLE_17 --sample-name SAMPLE_17 --min-coverage-for-variability 5
+anvi-profile -i SAMPLE_16.bam -c contigs.db --min-contig-length 1000 --output-dir SAMPLE_16 --sample-name SAMPLE_16 --min-coverage-for-variability 5
+```
+Merge all your samples in a single database
+```
+anvi-merge SAMPLE_16/RUNINFO.cp SAMPLE_17/RUNINFO.cp -o SAMPLES-MERGED -c contigs.db
+```
+Submit an interactive job and then run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
+```
+qsub -I -V -A vdenef_fluxm -q fluxm -l nodes=1:ppn=20,mem=500gb,walltime=24:00:00,qos=flux
+anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db
+```
