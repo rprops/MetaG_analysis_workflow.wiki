@@ -1,6 +1,10 @@
 
 **For detailed documentation go [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)**
 
+The best way of doing this for smaller assemblies is to run everything in an interactive job.
+```
+qsub -I -V -A vdenef_fluxm -q fluxm -l nodes=1:ppn=20,mem=500gb,walltime=24:00:00,qos=flux
+```
 First make sure that the headers of the assembly fasta are formatted correctly
 ```
 anvi-script-reformat-fasta contig.fa -o contigs-fixed.fa -l 0 --simplify-names
@@ -34,9 +38,7 @@ anvi-get-dna-sequences-for-gene-calls -c contigs.db -o gene-calls.fa
 centrifuge -f -x ~/centrifuge/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv
 ```
 
-
-Submit an interactive job and then run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
+Run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
 ```
-qsub -I -V -A vdenef_fluxm -q fluxm -l nodes=1:ppn=20,mem=500gb,walltime=24:00:00,qos=flux
 anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db
 ```
