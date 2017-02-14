@@ -97,6 +97,8 @@ make
 ```
 Then download databases (9Gb)
 ```
+mkdir p+h+v
+cd p+h+v
 wget ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/p+h+v.tar.gz
 tar -zxvf p+h+v.tar.gz && rm -rf p+h+v.tar.gz
 ```
