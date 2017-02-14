@@ -32,9 +32,11 @@ sed -i "s/order/_3/g" lineages_filtered.tsv
 sed -i "s/family/_4/g" lineages_filtered.tsv
 sed -i "s/genus/_5/g" lineages_filtered.tsv
 sed -i "s/species/_6/g" lineages_filtered.tsv
-cat lineages_filtered.tsv | sed 's/ /\t/g' > lineages_filtered_retab.tsv
 ``` 
-
+This file doesn't quite work yet so for now use this one:
+```
+wget https://desmandatabases.s3.climb.ac.uk/all_taxa_lineage_notnone.tsv
+```
 # Python way
 
 http://etetoolkit.org/download/
