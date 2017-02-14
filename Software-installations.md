@@ -87,3 +87,16 @@ Required for fast blast searches.
 wget http://github.com/bbuchfink/diamond/releases/download/v0.8.33/diamond-linux64.tar.gz
 tar xzf diamond-linux64.tar.gz
 ```
+
+### Centrifuge
+```
+git clone https://github.com/infphilo/centrifuge
+cd centrifuge
+git checkout 30e3f06ec35bc83e430b49a052f551a1e3edef42
+make
+```
+Then download databases (9Gb)
+```
+wget ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/p+h+v.tar.gz
+tar -zxvf p+h+v.tar.gz && rm -rf p+h+v.tar.gz
+```
