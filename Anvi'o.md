@@ -27,6 +27,14 @@ Merge all your samples in a single database
 ```
 anvi-merge SAMPLE_16/RUNINFO.cp SAMPLE_17/RUNINFO.cp -o SAMPLES-MERGED -c contigs.db
 ```
+
+# Classification with centrifuge
+```
+anvi-get-dna-sequences-for-gene-calls -c contigs.db -o gene-calls.fa
+centrifuge -f -x ~/centrifuge/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv
+```
+
+
 Submit an interactive job and then run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
 ```
 qsub -I -V -A vdenef_fluxm -q fluxm -l nodes=1:ppn=20,mem=500gb,walltime=24:00:00,qos=flux
