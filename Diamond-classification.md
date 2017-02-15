@@ -1,5 +1,10 @@
 Source: https://github.com/chrisquince/DESMAN#taxa_assignment  
 
+**Important** Make sure you have already formatted your contig fasta headers to a compatible version by using this script from Anvi'o:
+```
+anvi-script-reformat-fasta contigs_1000_filtered.fa -o contigs_1000_filtered-fixed.fa -l 0 --simplify-names
+```
+
 This is a gene based approach.  
 Make sure to have Diamond installed (20,000x faster than regular blast). For the binary version:  
 ```
@@ -37,16 +42,6 @@ This file doesn't quite work yet so for now use this one:
 ```
 wget https://desmandatabases.s3.climb.ac.uk/all_taxa_lineage_notnone.tsv
 ```
-# Python way
-
-http://etetoolkit.org/download/
-
-
-
-
-
-
-
 
 Optional, is to use `-sensitive` or `--more-sensitive` flag on diamond command, which is better for aligning longer sequences.
 ```
@@ -75,5 +70,16 @@ python ~/DESMAN/scripts/ClassifyContigNR.py final_contigs_gt1000_c10K_nr.m8 fina
 
 # Format for vizbin
 ```
+cat classification_contigs_order.csv | sed 's/,/\t/g' > classification_contigs_order.tsv
+cat classification_contigs_family.csv | sed 's/,/\t/g' > classification_contigs_family.tsv
+```
 
+Then run the following RScript on the chosen output file:
+```
+diamond2vizbin.R classification_contigs_family.tsv contig_ids-filtered.txt
+```
+
+The contig ID file is generated as such:
+```
+grep ">" contigs_1000_filtered-fixed.fa | sed "s/>//g" > contig_ids-fixed.txt
 ```
