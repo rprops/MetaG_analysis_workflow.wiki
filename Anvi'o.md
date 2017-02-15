@@ -59,5 +59,16 @@ chmod +x visualize-SNVs.R
 ```
 The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold. In this case we specify a bin of interest to do this analysis on.
 ```
-anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 --bin-id Bin_2  --quince-mode 
+anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 -b Bin_2  --quince-mode --include-split-names -o bin2-SNVs.txt
+anvi-gen-variability-profile -c contigs.db -p SAMPLES-MERGED/PROFILE.db -C CONCOCT_first3 -b Bin_2 -o bin2-SNV-density.txt
+```
+Visualize results
+```
+/nfs/vdenef-lab/Shared/Ruben/scripts_metaG/Ruben/visualize-SNVs.R bin2-SNVs.txt bin2-SNV-density.txt 150 3740000
+```
+
+Or you can enter interactive mode
+```
+anvi-script-snvs-to-interactive bin2-SNVs.txt -o bin2-SNVs
+anvi-interactive -d bin2-SNVs/view_data.txt -s bin2-SNVs/samples.db -t bin2-SNVs/tree.txt -p bin2-SNVs/profile.db -A bin2-SNVs/additional_view_data.txt --title "SNV Profile for the Lhab-A4 bin" --manual
 ```
