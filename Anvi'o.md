@@ -47,12 +47,12 @@ anvi-import-taxonomy -c contigs.db -i centrifuge_report.tsv centrifuge_hits.tsv 
 
 Run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
 ```
-anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level order
+anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level t_order
 ```
 
 # SNV analysis
 
-The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold.
+The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold. In this case we specify a bin of interest to do this analysis on.
 ```
-anvi-gen-variability-profile --report-variability-full
+anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 --bin-id Bin_2  --quince-mode 
 ```
