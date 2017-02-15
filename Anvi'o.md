@@ -51,7 +51,12 @@ anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level t_
 ```
 
 # SNV analysis
-
+Download this script for visualization:
+```
+wget https://raw.githubusercontent.com/meren/anvio-methods-paper-analyses/a57b0cee07e9dd6fc59892114f2ad5bb9df78215/SHARON_et_al/VARIABILITY_REPORTS/02_GEN_FIGURE_SUMMARY.R \
+        -O visualize-SNVs.R
+chmod +x visualize-SNVs.R
+```
 The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold. In this case we specify a bin of interest to do this analysis on.
 ```
 anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 --bin-id Bin_2  --quince-mode 
