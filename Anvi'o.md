@@ -1,6 +1,7 @@
 
 **For detailed documentation go [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)**
 
+# Basic visualization
 The best way of doing this for smaller assemblies is to run everything in an interactive job.
 ```
 qsub -I -V -A vdenef_fluxm -q fluxm -l nodes=1:ppn=20,mem=500gb,walltime=24:00:00,qos=flux
@@ -33,6 +34,7 @@ anvi-merge SAMPLE_16/RUNINFO.cp SAMPLE_17/RUNINFO.cp -o SAMPLES-MERGED -c contig
 ```
 
 # Classification with centrifuge
+The downside of this approach is that the classification will be provided at the deepest taxonomic level, and thus not allowing you to choose the taxonomic level in the visualization. Have made issue about this at their Github.
 ```
 anvi-get-dna-sequences-for-gene-calls -c contigs.db -o gene-calls.fa
 centrifuge -f -x ~/centrifuge/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv -p 40
@@ -46,4 +48,11 @@ anvi-import-taxonomy -c contigs.db -i centrifuge_report.tsv centrifuge_hits.tsv 
 Run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
 ```
 anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level order
+```
+
+# SNV analysis
+
+The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold.
+```
+anvi-gen-variability-profile --report-variability-full
 ```
