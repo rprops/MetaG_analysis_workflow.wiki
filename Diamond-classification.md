@@ -72,3 +72,8 @@ python ~/DESMAN/scripts/ClassifyContigNR.py final_contigs_gt1000_c10K_nr.m8 fina
 ~/DESMAN/scripts/Filter.pl 4 < final_contigs_gt1000_c10K_nr_contigs.csv > classification_contigs_order.csv
 ~/DESMAN/scripts/Filter.pl 5 < final_contigs_gt1000_c10K_nr_contigs.csv > classification_contigs_family.csv
 ```
+
+# Format for vizbin
+```
+
+```
