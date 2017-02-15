@@ -35,10 +35,15 @@ anvi-merge SAMPLE_16/RUNINFO.cp SAMPLE_17/RUNINFO.cp -o SAMPLES-MERGED -c contig
 # Classification with centrifuge
 ```
 anvi-get-dna-sequences-for-gene-calls -c contigs.db -o gene-calls.fa
-centrifuge -f -x ~/centrifuge/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv
+centrifuge -f -x ~/centrifuge/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv -p 40
+```
+
+Then import the output files into the contig database
+```
+anvi-import-taxonomy -c contigs.db -i centrifuge_report.tsv centrifuge_hits.tsv -p centrifuge
 ```
 
 Run anvi'o in interactive mode. This will automatically cluster your contigs with CONCOCT.
 ```
-anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db
+anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level order
 ```
