@@ -74,7 +74,7 @@ cat classification_contigs_order.csv | sed 's/,/\t/g' > classification_contigs_o
 cat classification_contigs_family.csv | sed 's/,/\t/g' > classification_contigs_family.tsv
 ```
 
-Then run the following RScript on the chosen output file:
+Then run the following RScript on the chosen output file. This will output an annotation file :<code>Annotation_vizbin.csv</code>.
 ```
 diamond2vizbin.R classification_contigs_family.tsv contig_ids-filtered.txt
 ```
@@ -83,3 +83,5 @@ The contig ID file is generated as such:
 ```
 grep ">" contigs_1000_filtered-fixed.fa | sed "s/>//g" > contig_ids-fixed.txt
 ```
+
+In case Vizbin gives an error when using the vizbin annotation file, open it in excel and retype the label column name, resave and try again. This should fix the issue.
