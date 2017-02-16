@@ -17,7 +17,7 @@ wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/prot.accession2taxid.gz
 diamond makedb --in nr.gz -d nr --threads 40
 ```
-Next make a taxlist to link to taxonomy
+Next make a taxlist to link to taxonomy.  
 Clone [this](https://github.com/zyxue/ncbitax2lin) repository.
 Make sure to have <code>python-anaconda2/201607</code> loaded. 
 ```
