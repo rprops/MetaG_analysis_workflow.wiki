@@ -68,7 +68,7 @@ The entire workflow is available in this shell script. In case Vizbin gives an e
 #######################################
 
 # Name of contig fasta to be classified
-fasta=${1%_R1.fastq}
+fasta=contig
 
 # Filter threshold
 filter=3000
@@ -83,6 +83,7 @@ threads=10
 database=/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond
 name_nr=nr_new.dmnd
 DESMAN=~/DESMAN/scripts/
+SCRIPTS=/nfs/vdenef-lab/Shared/Ruben/scripts_metaG/Ruben/
 
 # Files
 prot_taxid=prot.accession2taxid
@@ -133,10 +134,10 @@ python ${DESMAN}/ClassifyContigNR.py ${fasta}-fixed-filtered_${filter}_nr.m8 ${f
 cat classification_contigs_${class}.csv | sed 's/,/\t/g' > classification_contigs_${class}.tsv
 
 # Get contig list
-grep ">" ${fasta}-fixed-filtered_${filter}.${ext} | sed "s/>//g" > contig_ids-fixed-filtered_${filter}.txt
+grep ">" ../${fasta}-fixed-filtered_${filter}.${ext} | sed "s/>//g" > contig_ids-fixed-filtered_${filter}.txt
 
 # Format to annotation file for vizbin
-Rscript diamond2vizbin.R classification_contigs_${class}.tsv contig_ids-fixed-filtered_${filter}.txt
+Rscript ${SCRIPTS}/diamond2vizbin.R classification_contigs_${class}.tsv contig_ids-fixed-filtered_${filter}.txt
 
 echo "[`date`] --- Done"
 ```
