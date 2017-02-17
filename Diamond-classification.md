@@ -52,7 +52,7 @@ The entire workflow is available in this shell script. In case Vizbin gives an e
 ```
 #/bin/bash
 
-# This script classifies selected bins by Diamond (NR database).
+# This script classifies contigs by Diamond (NR database).
 # Also outputs an annotation file that can be used in Vizbin
 # This is a gene based approach.
 
