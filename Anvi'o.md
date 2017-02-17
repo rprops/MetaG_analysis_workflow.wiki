@@ -59,7 +59,7 @@ chmod +x visualize-SNVs.R
 ```
 The initial SNV characterisation for each sample has been performed in the <code>anvi-profile</code> step. We just need to evaluate these patterns across samples. We use the <code>--report-variability-full</code> flag to report all positions of variability and not just the ones that exceed a certain threshold. In this case we specify a bin of interest to do this analysis on.
 ```
-anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 -b Bin_2  --quince-mode --include-split-names -o bin2-SNVs.txt
+anvi-gen-variability-profile -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 -b Bin_2  --min-coverage-in-each-sample 20 --quince-mode --include-split-names -o bin2-SNVs.txt
 anvi-gen-variability-profile -c contigs.db -p SAMPLES-MERGED/PROFILE.db -C CONCOCT_first3 -b Bin_2 -o bin2-SNV-density.txt
 ```
 Visualize results
