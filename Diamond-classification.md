@@ -42,46 +42,101 @@ This file doesn't quite work yet so for now use this one:
 ```
 wget https://desmandatabases.s3.climb.ac.uk/all_taxa_lineage_notnone.tsv
 ```
-
-Optional, is to use `-sensitive` or `--more-sensitive` flag on diamond command, which is better for aligning longer sequences.
+Make sure to have these modules loaded
 ```
-module load prodigal python-anaconda2/201607 ncbi-blast R
+module load prodigal python-anaconda2/201607 ncbi-blast R anvio
+```
 
-export NR_DMD=/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr.dmnd
-prodigal -i ../removed_1000/final_contigs_c10K_1000_filtered.fa -a final_contigs_c10K_1000_filtered.faa -d final_contigs_c10K_1000_filtered.fna  -f gff -p meta -o final_contigs_c10K_1000_filtered.gff
-cd ..
+The entire workflow is available in this shell script. In case Vizbin gives an error when using the Vizbin annotation file, open it in excel and retype the label column name, resave and try again. This should fix the issue.
 
+```
+#/bin/bash
+
+# This script classifies selected bins by Diamond (NR database).
+# Also outputs an annotation file that can be used in Vizbin
+# This is a gene based approach.
+
+# Usage: bash classify_contigs_diamond.sh
+
+# Modules to be loaded:
+# module load prodigal python-anaconda2/201607 ncbi-blast R anvio
+
+# created by Ruben Props <ruben.props@ugent.be>
+
+#######################################
+##### MAKE PARAMETER CHANGES HERE #####
+#######################################
+
+# Name of contig fasta to be classified
+fasta=${1%_R1.fastq}
+
+# Filter threshold
+filter=3000
+
+#fasta extension
+ext=fa
+
+# Number of threads
+threads=10
+
+# Paths
+database=/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond
+name_nr=nr_new.dmnd
+DESMAN=~/DESMAN/scripts/
+
+# Files
+prot_taxid=prot.accession2taxid
+all_taxa_lineage=all_taxa_lineage_notnone.tsv
+
+# Classification level
+class=4 # 4 = order level, 5 = family level, etc
+
+####################################################
+##### DO NOT MAKE ANY CHANGES BEYOND THIS LINE #####
+#####     unless you know what you're doing    #####
+####################################################
+
+# Begin
+echo "[`date`] --- Classifying fasta: ${fasta}.${ext}"
+echo "[`date`] --- Only classifying contigs larger than >: ${filter}"
+
+# Make new directory
+mkdir classification_${filter}
+cd classification_${filter}
+cp ../${fasta}.${ext} .
+
+# Format headers
+anvi-script-reformat-fasta ${fasta}.${ext} -o ${fasta}-fixed.${ext} -l 0 --simplify-names
+
+# Filter out short contigs
+reformat.sh in=${fasta}-fixed.${ext} out=${fasta}-fixed-filtered_${filter}.${ext} minlength=$filter
+
+# Search for genes on contigs
+export NR_DMD=${database}/${name_nr}
+prodigal -i ${fasta}-fixed-filtered_${filter}.${ext} -a ${fasta}-fixed-filtered_${filter}.faa -d ${fasta}-fixed-filtered_${filter}.fna  -f gff -p meta -o ${fasta}-fixed-filtered_1000.gff
+
+# Blastp to NR database
 mkdir AssignTaxa
 cd AssignTaxa
-cp ../Annotate_gt1000/final_contigs_c10K_1000_filtered.faa .
-diamond blastp -p 40 -d $NR_DMD -q final_contigs_c10K_1000_filtered.faa -a final_contigs_c10K_1000_filtered > d.out
-diamond view -a final_contigs_c10K_1000_filtered.daa -o final_contigs_c10K_1000_filtered_nr.m8
+cp ../${fasta}-fixed-filtered_${filter}.faa .
+diamond blastp -p $threads -d $NR_DMD -q ${fasta}-fixed-filtered_${filter}.faa -a ${fasta}-fixed-filtered_${filter} > d.out
+diamond view -a ${fasta}-fixed-filtered_${filter}.daa -o ${fasta}-fixed-filtered_${filter}_nr.m8
 
-DEF_DMP_FILE = "/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/gi_taxid_prot.dmp"
-DEF_LINE_FILE = "/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/all_taxa_lineage_notnone.tsv"
+# Start classification
+python ${DESMAN}/Lengths.py -i ${fasta}-fixed-filtered_${filter}.faa > ${fasta}-fixed-filtered_${filter}.len
+python ${DESMAN}/ClassifyContigNR.py ${fasta}-fixed-filtered_${filter}_nr.m8 ${fasta}-fixed-filtered_${filter}.len -o ${fasta}-fixed-filtered_${filter}_nr -l ${database}/${all_taxa_lineage} -a ${database}/${prot_taxid}
 
-python ~/DESMAN/scripts/Lengths.py -i final_contigs_gt1000_c10K.faa > final_contigs_gt1000_c10K.len
-python ~/DESMAN/scripts/ClassifyContigNR.py final_contigs_gt1000_c10K_nr.m8 final_contigs_gt1000_c10K.len -o final_contigs_gt1000_c10K_nr -l /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/all_taxa_lineage_notnone.tsv -a /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/prot.accession2taxid
+# Extracting specific classification level
+~/DESMAN/scripts/Filter.pl $class < ${fasta}-fixed-filtered_${filter}_nr_contigs.csv > classification_contigs_${class}.csv
 
-# Specify level of classification here (e.g. 4 = order level)
-~/DESMAN/scripts/Filter.pl 4 < final_contigs_gt1000_c10K_nr_contigs.csv > classification_contigs_order.csv
-~/DESMAN/scripts/Filter.pl 5 < final_contigs_gt1000_c10K_nr_contigs.csv > classification_contigs_family.csv
-```
+# Make tsv
+cat classification_contigs_${class}.csv | sed 's/,/\t/g' > classification_contigs_${class}.tsv
 
-# Format for vizbin
-```
-cat classification_contigs_order.csv | sed 's/,/\t/g' > classification_contigs_order.tsv
-cat classification_contigs_family.csv | sed 's/,/\t/g' > classification_contigs_family.tsv
-```
+# Get contig list
+grep ">" ${fasta}-fixed-filtered_${filter}.${ext} | sed "s/>//g" > contig_ids-fixed-filtered_${filter}.txt
 
-Then run the following RScript on the chosen output file. This will output an annotation file :<code>Annotation_vizbin.csv</code>.
-```
-diamond2vizbin.R classification_contigs_family.tsv contig_ids-filtered.txt
-```
+# Format to annotation file for vizbin
+Rscript diamond2vizbin.R classification_contigs_${class}.tsv contig_ids-fixed-filtered_${filter}.txt
 
-The contig ID file is generated as such:
+echo "[`date`] --- Done"
 ```
-grep ">" contigs_1000_filtered-fixed.fa | sed "s/>//g" > contig_ids-fixed.txt
-```
-
-In case Vizbin gives an error when using the vizbin annotation file, open it in excel and retype the label column name, resave and try again. This should fix the issue.
