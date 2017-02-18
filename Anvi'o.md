@@ -72,3 +72,8 @@ Or you can enter interactive mode
 anvi-script-snvs-to-interactive bin2-SNVs.txt -o bin2-SNVs
 anvi-interactive -d bin2-SNVs/view_data.txt -s bin2-SNVs/samples.db -t bin2-SNVs/tree.txt -p bin2-SNVs/profile.db -A bin2-SNVs/additional_view_data.txt --title "SNV Profile for the Lhab-A4 bin" --manual
 ```
+
+When you export figures during the interactive mode as SVG it is best to convert them to png for convenience:
+```
+inkscape --without-gui -f input.svg --export-png output.png -d 300 -D
+```
