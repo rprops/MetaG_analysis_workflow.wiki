@@ -114,7 +114,7 @@ reformat.sh in=${fasta}-fixed.${ext} out=${fasta}-fixed-filtered_${filter}.${ext
 
 # Search for genes on contigs
 export NR_DMD=${database}/${name_nr}
-prodigal -i ${fasta}-fixed-filtered_${filter}.${ext} -a ${fasta}-fixed-filtered_${filter}.faa -d ${fasta}-fixed-filtered_${filter}.fna  -f gff -p meta -o ${fasta}-fixed-filtered_1000.gff
+prodigal -i ${fasta}-fixed-filtered_${filter}.${ext} -a ${fasta}-fixed-filtered_${filter}.faa -d ${fasta}-fixed-filtered_${filter}.fna  -f gff -p meta -o ${fasta}-fixed-filtered_${filter}.gff
 
 # Blastp to NR database
 mkdir AssignTaxa
