@@ -5,6 +5,7 @@ How to:
 
 ## 1. Map reads to bins and sort SAM files
 ```
+mkdir iRep
 bwa index ./iRep/bin2_17_idba_k52_100_s8_contig.fa
 bwa index ./iRep/bin3_17_idba_k52_100_s8_contig.fa
 
