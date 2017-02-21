@@ -3,7 +3,7 @@ How to:
 
 [http://dx.doi.org/10.1038/nbt.3704](http://dx.doi.org/10.1038/nbt.3704)
 
-## 1. Map reads to bins and sort SAM files
+## 1. Map reads to bins
 ```
 mkdir iRep
 cd iRep
