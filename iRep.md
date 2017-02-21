@@ -26,4 +26,12 @@ samtools sort ./iRep/bin3.sam -o ./iRep/bin3.sorted.sam -@ 8 -O SAM
 
 ## 2. 
 ```
+iRep -f ./bins/Bin_1-contigs.fa -s ./map-DNA-Pieter-17/Bin_1.sam -o ./results-DNA-Pieter-17/iRep-DNA-Pieter-17_bin1 -t 10 -ff --sort
+iRep -f ./bins/Bin_2_refined-contigs.fa -s ./map-DNA-Pieter-17/Bin_2_refined.sam -o ./results-DNA-Pieter-17/iRep-DNA-Pieter-17_bin2_refined -t 10 -ff --sort
+iRep -f ./bins/Bin_2_Virus-contigs.fa -s ./map-DNA-Pieter-17/Bin_2_Virus.sam -o ./results-DNA-Pieter-17/iRep-DNA-Pieter-17_bin2_Virus -t 10 -ff --sort
+
+iRep -f ./bins/Bin_1-contigs.fa -s ./map-DNA-Pieter-16/Bin_1.sam -o ./results-DNA-Pieter-16/iRep-DNA-Pieter-16_bin1 -t 10 -ff --sort
+iRep -f ./bins/Bin_2_refined-contigs.fa -s ./map-DNA-Pieter-16/Bin_2_refined.sam -o ./results-DNA-Pieter-16/iRep-DNA-Pieter-16_bin2_refined -t 10 -ff --sort
+iRep -f ./bins/Bin_2_Virus-contigs.fa -s ./map-DNA-Pieter-16/Bin_2_Virus.sam -o ./results-DNA-Pieter-16/iRep-DNA-Pieter-16_bin2_Virus -t 10 -ff --sort
+
 ```
