@@ -6,11 +6,19 @@ How to:
 ## 1. Map reads to bins and sort SAM files
 ```
 mkdir iRep
-bwa index ./iRep/bin2_17_idba_k52_100_s8_contig.fa
-bwa index ./iRep/bin3_17_idba_k52_100_s8_contig.fa
+cd iRep
+mkdir bins
+bwa index ./bins/Bin_1-contigs.fa
+bwa index ./bins/Bin_2_refined-contigs.fa
+bwa index ./bins/Bin_2_Virus-contigs.fa
 
-bwa mem -t 5 ./iRep/bins/bin2_17_idba_k52_100_s8_contig.fa *_R1.fastq *_R2.fastq > ./iRep/bin2.sam
-bwa mem -t 5 ./iRep/bins/bin3_17_idba_k52_100_s8_contig.fa *_R1.fastq *_R2.fastq > ./iRep/bin3.sam
+bwa mem -t 5 ./bins/Bin_1-contigs.fa ../data/DNA-Pieter-16/*_R1.fastq ../data/DNA-Pieter-16/*_R2.fastq > ./map-DNA-Pieter-16/Bin_1.sam
+bwa mem -t 5 ./bins/Bin_2_refined-contigs.fa ../data/DNA-Pieter-16/*_R1.fastq ../data/DNA-Pieter-16/*_R2.fastq > ./map-DNA-Pieter-16/Bin_2_refined.sam
+bwa mem -t 5 ./bins/Bin_2_Virus-contigs.fa ../data/DNA-Pieter-16/*_R1.fastq ../data/DNA-Pieter-16/*_R2.fastq > ./map-DNA-Pieter-16/Bin_2_Virus.sam
+
+bwa mem -t 5 ./bins/Bin_1-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_1.sam
+bwa mem -t 5 ./bins/Bin_2_refined-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_2_refined.sam
+bwa mem -t 5 ./bins/Bin_2_Virus-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_2_Virus.sam
 
 samtools sort ./iRep/bin2.sam -o ./iRep/bin2.sorted.sam -@ 8 -O SAM
 samtools sort ./iRep/bin3.sam -o ./iRep/bin3.sorted.sam -@ 8 -O SAM
