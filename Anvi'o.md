@@ -50,6 +50,11 @@ Run anvi'o in interactive mode. This will automatically cluster your contigs wit
 anvi-interactive -p SAMPLES-MERGED/PROFILE.db -c contigs.db --taxonomic-level t_order
 ```
 
+You can then output the summaries of each bin:
+```
+anvi-summarize -p SAMPLES-MERGED/PROFILE.db -c contigs.db -o SAMPLES-SUMMARY -C CONCOCT
+```
+
 # SNV analysis
 Download this script for visualization:
 ```
