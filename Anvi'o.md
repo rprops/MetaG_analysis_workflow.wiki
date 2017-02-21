@@ -54,6 +54,10 @@ You can then output the summaries of each bin:
 ```
 anvi-summarize -p SAMPLES-MERGED/PROFILE.db -c contigs.db -o SAMPLES-SUMMARY -C CONCOCT
 ```
+# Refine bin
+```
+anvi-refine -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C CONCOCT_first3 -b Bin_2
+```
 
 # SNV analysis
 Download this script for visualization:
