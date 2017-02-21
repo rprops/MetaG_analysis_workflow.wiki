@@ -19,12 +19,9 @@ bwa mem -t 5 ./bins/Bin_2_Virus-contigs.fa ../data/DNA-Pieter-16/*_R1.fastq ../d
 bwa mem -t 5 ./bins/Bin_1-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_1.sam
 bwa mem -t 5 ./bins/Bin_2_refined-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_2_refined.sam
 bwa mem -t 5 ./bins/Bin_2_Virus-contigs.fa ../data/DNA-Pieter-17/*_R1.fastq ../data/DNA-Pieter-17/*_R2.fastq > ./map-DNA-Pieter-17/Bin_2_Virus.sam
-
-samtools sort ./iRep/bin2.sam -o ./iRep/bin2.sorted.sam -@ 8 -O SAM
-samtools sort ./iRep/bin3.sam -o ./iRep/bin3.sorted.sam -@ 8 -O SAM
 ```
 
-## 2. 
+## 2. Run iRep
 ```
 iRep -f ./bins/Bin_1-contigs.fa -s ./map-DNA-Pieter-17/Bin_1.sam -o ./results-DNA-Pieter-17/iRep-DNA-Pieter-17_bin1 -t 10 -ff --sort
 iRep -f ./bins/Bin_2_refined-contigs.fa -s ./map-DNA-Pieter-17/Bin_2_refined.sam -o ./results-DNA-Pieter-17/iRep-DNA-Pieter-17_bin2_refined -t 10 -ff --sort
