@@ -52,7 +52,7 @@ The entire workflow is available in this shell script. In case Vizbin gives an e
 ```
 #/bin/bash
 
-# This script classifies contigs by Diamond (NR database).
+# This script classifies selected bins by Diamond (NR database).
 # Also outputs an annotation file that can be used in Vizbin
 # This is a gene based approach.
 
@@ -77,18 +77,18 @@ filter=3000
 ext=fa
 
 # Number of threads
-threads=10
+threads=40
 
 # Paths
 database=/nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond
-name_nr=nr_new.dmnd
+name_nr=nr_desman.dmnd
 DESMAN=~/DESMAN/scripts/
 SCRIPTS=/nfs/vdenef-lab/Shared/Ruben/scripts_metaG/Ruben/
 
 # Files
 prot_taxid=prot.accession2taxid
 all_taxa_lineage=all_taxa_lineage_notnone.tsv
-
+gid_taxid=gi_taxid_prot_desman.dmp
 # Classification level
 class=4 # 4 = order level, 5 = family level, etc
 
@@ -125,7 +125,7 @@ diamond view -a ${fasta}-fixed-filtered_${filter}.daa -o ${fasta}-fixed-filtered
 
 # Start classification
 python ${DESMAN}/Lengths.py -i ${fasta}-fixed-filtered_${filter}.faa > ${fasta}-fixed-filtered_${filter}.len
-python ${DESMAN}/ClassifyContigNR.py ${fasta}-fixed-filtered_${filter}_nr.m8 ${fasta}-fixed-filtered_${filter}.len -o ${fasta}-fixed-filtered_${filter}_nr -l ${database}/${all_taxa_lineage} -a ${database}/${prot_taxid}
+python ${DESMAN}/ClassifyContigNR.py ${fasta}-fixed-filtered_${filter}_nr.m8 ${fasta}-fixed-filtered_${filter}.len -o ${fasta}-fixed-filtered_${filter}_nr -l ${database}/${all_taxa_lineage} -g ${database}/${gid_taxid}
 
 # Extracting specific classification level
 ~/DESMAN/scripts/Filter.pl $class < ${fasta}-fixed-filtered_${filter}_nr_contigs.csv > classification_contigs_${class}.csv
@@ -139,5 +139,4 @@ grep ">" ../${fasta}-fixed-filtered_${filter}.${ext} | sed "s/>//g" > contig_ids
 # Format to annotation file for vizbin
 Rscript ${SCRIPTS}/diamond2vizbin.R classification_contigs_${class}.tsv contig_ids-fixed-filtered_${filter}.txt
 
-echo "[`date`] --- Done"
-```
+echo "[`date`] --- Done"```
