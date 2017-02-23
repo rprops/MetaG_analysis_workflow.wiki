@@ -47,7 +47,8 @@ Make sure to have these modules loaded
 module load prodigal python-anaconda2/201607 ncbi-blast R anvio
 ```
 
-The entire workflow is available in this shell script. In case Vizbin gives an error when using the Vizbin annotation file, open it in excel and retype the label column name, resave and try again. This should fix the issue.
+The entire workflow is available in this shell script. In case Vizbin gives an error when using the Vizbin annotation file, open it in excel and retype the label column name, resave and try again. This should fix the issue.  
+**Notice:** *I changed the `r MIN_WEIGHT` parameter in `ClassifyContigNR.py`
 
 ```
 #/bin/bash
