@@ -24,6 +24,6 @@ recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 We can then call the genes on the reconstructed plasmids. In this case we are only interested in the top hit.
 ```
 prodigal -i k99.cycs.fasta -a k99.cycs.faa -d k99.cycs.fna -f gff -p meta -o k99.cycs.gff
-diamond blastp -p 20 -d /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr_desman.dmnd -q k99.cycs.faa -a k99.cycs --max_target_seqs 1 > d.out
+diamond blastp -p 20 -d /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr_new.dmnd -q k99.cycs.faa -a k99.cycs --max-target-seqs 1 > d.out
 diamond view -a k99.cycs.daa -o k99.cycs_nr.m8
 ```
