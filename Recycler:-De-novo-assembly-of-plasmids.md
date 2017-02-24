@@ -23,3 +23,10 @@ samtools index reads_pe_primary.sort.bam
 
 recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 ```
+
+We can then call the genes on the reconstructed plasmids:
+```
+prodigal -i k99.cycs.fasta -a k99.cycs.faa -d k99.cycs.fna -f gff -p meta -o k99.cycs.gff
+diamond blastp -p 20 -d /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr_desman.dmnd -q k99.cycs.faa -a k99.cycs > d.out
+diamond view -a k99.cycs.daa -o k99.cycs_nr.m8
+```
