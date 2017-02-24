@@ -21,7 +21,14 @@ samtools index reads_pe_primary.sort.bam
 recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 ```
 
-We can then call the genes on the reconstructed plasmids. In this case we are only interested in the top hit.
+We can then functionally annotate the genes on the reconstructed plasmids. We use Prokka for this:
+```
+prokka k99.cycs.fasta --outdir prokka --norrna --notrna --metagenome --cpus 20
+```
+The output from Prokka can then directly be used in Krona for evaluation of the functional genes.
+```
+```
+
 ```
 prodigal -i k99.cycs.fasta -a k99.cycs.faa -d k99.cycs.fna -f gff -p meta -o k99.cycs.gff
 diamond blastp -p 20 -d /nfs/vdenef-lab/Shared/Ruben/databases_metaG/NR_diamond/nr_new.dmnd -q k99.cycs.faa -a k99.cycs --max-target-seqs 1 > d.out
