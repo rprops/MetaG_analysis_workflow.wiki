@@ -102,3 +102,10 @@ cd p+h+v
 wget ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/p+h+v.tar.gz
 tar -zxvf p+h+v.tar.gz && rm -rf p+h+v.tar.gz
 ```
+
+# Functional annotation
+### Prokka
+```
+cpan Time::Piece XML::Simple Bio::Perl Digest::MD5
+
+```
