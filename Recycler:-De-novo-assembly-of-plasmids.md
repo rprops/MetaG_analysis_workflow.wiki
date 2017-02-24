@@ -7,20 +7,17 @@ python setup.py install --user
 ```
 Can only be used with **Megahit** or **SPAdes** assemblies
 ```
+# Create graph file
 megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg
-
+# Turn to node fasta
 make_fasta_from_fastg.py -g k99.fastg 
-
+# Map reads + format into specific bam
 bwa index k99.nodes.fasta
-
 bwa mem ./Assembly/k99.nodes.fasta R1.fastq R2.fastq | samtools view -buS - > reads_pe.bam
-
 samtools view -bF 0x0800 reads_pe.bam > reads_pe_primary.bam
-
 samtools sort reads_pe_primary.bam > reads_pe_primary.sort.bam
-
 samtools index reads_pe_primary.sort.bam
-
+# Run recycle
 recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 ```
 
