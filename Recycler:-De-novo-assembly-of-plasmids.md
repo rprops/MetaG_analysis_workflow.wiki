@@ -5,7 +5,7 @@ git clone https://github.com/rozovr/Recycler.git
 cd Recycler
 python setup.py install --user
 ```
-Can only be used with **Megahit** or **SPAdes** assemblies
+Can only be used with **Megahit** or **SPAdes** assemblies. E.g., `k99.contigs.fa`
 ```
 # Create graph file
 megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg
