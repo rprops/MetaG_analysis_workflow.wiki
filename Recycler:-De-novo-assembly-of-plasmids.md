@@ -1,3 +1,4 @@
+Paper can be found (here)[https://academic.oup.com/bioinformatics/article/33/4/475/2623362/Recycler-an-algorithm-for-detecting-plasmids-from]
 Install (requires python-anaconda2/201607 loaded)
 ```
 git clone https://github.com/rozovr/Recycler.git
