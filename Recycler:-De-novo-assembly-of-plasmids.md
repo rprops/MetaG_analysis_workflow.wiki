@@ -30,7 +30,7 @@ The output from Prokka can then directly be used in Krona for evaluation of the 
 ```
 Then annotate the enzymes (EC numbers) using the ENZYME database
 ```
-# Code from (here)[http://userweb.eng.gla.ac.uk/umer.ijaz/bioinformatics/annotation.html#ONELINERS]
+# Code from here: http://userweb.eng.gla.ac.uk/umer.ijaz/bioinformatics/annotation.html#ONELINERS
 for i in $(awk '/EC_number/{print gensub(" +/EC_number=\"(.*)\"","\\1","g")}'  PROKKA_02242017.gbk | sort | uniq); do echo $(curl -s http://rest.kegg.jp/find/enzyme/$i) | awk '{$1=$1"\t"}1'; done > enzymes.list
 
 ```
