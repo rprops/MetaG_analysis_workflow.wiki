@@ -28,6 +28,12 @@ prokka k99.cycs.fasta --outdir prokka --norrna --notrna --metagenome --cpus 20
 The output from Prokka can then directly be used in Krona for evaluation of the functional genes.
 ```
 ```
+Then annotate the enzymes (EC numbers) using the ENZYME database
+```
+# Code from (here)[http://userweb.eng.gla.ac.uk/umer.ijaz/bioinformatics/annotation.html#ONELINERS]
+for i in $(awk '/EC_number/{print gensub(" +/EC_number=\"(.*)\"","\\1","g")}'  PROKKA_02242017.gbk | sort | uniq); do echo $(curl -s http://rest.kegg.jp/find/enzyme/$i) | awk '{$1=$1"\t"}1'; done > enzymes.list
+
+```
 
 ```
 prodigal -i k99.cycs.fasta -a k99.cycs.faa -d k99.cycs.fna -f gff -p meta -o k99.cycs.gff
