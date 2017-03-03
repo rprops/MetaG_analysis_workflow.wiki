@@ -86,3 +86,14 @@ When you export figures during the interactive mode as SVG it is best to convert
 ```
 inkscape --without-gui -f input.svg --export-png output.png -d 300 -D
 ```
+# Gene annotation
+Anvi'o has a parser for [InterProScan](http://www.ebi.ac.uk/interpro/interproscan.html).
+
+```
+anvi-get-aa-sequences-for-gene-calls -c contigs.db -o protein-sequences.fa
+
+./interproscan.sh -i protein-sequences.fa -f tsv -o interpro-output.tsv
+
+ anvi-import-functions -c contigs.db -i interpro-output.tsv -p interproscan
+
+```
