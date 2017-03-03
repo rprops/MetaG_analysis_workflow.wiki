@@ -94,6 +94,6 @@ anvi-get-aa-sequences-for-gene-calls -c contigs.db -o protein-sequences.fa
 
 ./interproscan.sh -i protein-sequences.fa -f tsv -o interpro-output.tsv
 
- anvi-import-functions -c contigs.db -i interpro-output.tsv -p interproscan
+anvi-import-functions -c contigs.db -i interpro-output.tsv -p interproscan
 
 ```
