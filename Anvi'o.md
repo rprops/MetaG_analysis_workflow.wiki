@@ -101,3 +101,8 @@ rm *_binned
 rm contig_list_*
 done
 ```
+
+Then import this information into anvi'o:
+```
+anvi-import-collection bin_list.tsv -p SAMPLES-MERGED-ALL/PROFILE.db -c contigs.db -C "VIZBIN" --contigs-mode
+```
