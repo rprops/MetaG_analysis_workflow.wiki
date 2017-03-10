@@ -86,14 +86,18 @@ When you export figures during the interactive mode as SVG it is best to convert
 ```
 inkscape --without-gui -f input.svg --export-png output.png -d 300 -D
 ```
-# Gene annotation
-Anvi'o has a parser for [InterProScan](http://www.ebi.ac.uk/interpro/interproscan.html).
 
+# Importing binning from other software into anvi'o
+Use this shell script to extract the contig names from each fasta file in the directory and combine them with the bin name (fasta file name) in one file (`bin_list.tsv`)
 ```
-anvi-get-aa-sequences-for-gene-calls -c contigs.db -o protein-sequences.fa
-
-interproscan.sh -i protein-sequences.fa -f tsv -o interpro-output.tsv
-
-anvi-import-functions -c contigs.db -i interpro-output.tsv -p interproscan
-
+for file in *.fa
+do
+fasta=${file%.fa}
+grep ">" ${fasta}.fa | sed "s/>//g" > contig_list_${fasta}
+dos2unix contig_list_${fasta}
+awk -F ' ' -v samname=$fasta '{$(NF+1)=samname;}1' OFS="\t" contig_list_${fasta} > contig_list_${fasta}_binned
+cat *_binned > bin_list.tsv
+rm *_binned 
+rm contig_list_*
+done
 ```
