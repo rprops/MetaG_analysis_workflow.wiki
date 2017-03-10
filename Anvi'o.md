@@ -104,5 +104,5 @@ done
 
 Then import this information into anvi'o:
 ```
-anvi-import-collection bin_list.tsv -p SAMPLES-MERGED-ALL/PROFILE.db -c contigs.db -C "VIZBIN" --contigs-mode
+anvi-import-collection bin_list.tsv -p SAMPLES-MERGED/PROFILE.db -c contigs.db -C "VIZBIN" --contigs-mode
 ```
