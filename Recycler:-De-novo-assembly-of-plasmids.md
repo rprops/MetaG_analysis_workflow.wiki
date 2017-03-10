@@ -25,7 +25,7 @@ We can then functionally annotate the genes on the reconstructed plasmids. We us
 ```
 prokka k99.cycs.fasta --outdir prokka --norrna --notrna --metagenome --cpus 20
 ```
-The output from Prokka (requires `Bioperl  1.006002 or higher`) can then directly be used in Krona for evaluation of the functional genes.
+The output from Prokka (requires `Bioperl  1.006002` or higher) can then directly be used in Krona for evaluation of the functional genes.
 ```
 ```
 Then annotate the enzymes (EC numbers) using the list of all enzymes found in the genbank file and use rest-style KEGG API to generate names from EC numbers:
