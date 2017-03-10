@@ -96,7 +96,7 @@ fasta=${file%.fa}
 grep ">" ${fasta}.fa | sed "s/>//g" > contig_list_${fasta}
 dos2unix contig_list_${fasta}
 awk -F ' ' -v samname=$fasta '{$(NF+1)=samname;}1' OFS="\t" contig_list_${fasta} > contig_list_${fasta}_binned
-cat *_binned > bin_list.tsv
+cat *_binned >> bin_list.tsv
 rm *_binned 
 rm contig_list_*
 done
