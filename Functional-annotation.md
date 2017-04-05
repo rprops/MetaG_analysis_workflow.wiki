@@ -37,7 +37,8 @@ path 11 any n/a  naive 1  minpath 1  fam0  9  fam-found  8  name  PWY-821
 ```
 for i in $(awk '{print $14}' P121832.assembled.metacyc.minpath.kegg); do curl -S http://rest.kegg.jp/find/pathway/$i; done
 awk '{gsub("^map","",$14);print $14" #ff0000"}' P121832.assembled.metacyc.minpath.kegg > P121832.assembled.metacyc.minpath.kegg.ipath
-
+```
+```
 cd
 git clone https://github.com/EnvGen/metagenomics-workshop.git
 cd-
