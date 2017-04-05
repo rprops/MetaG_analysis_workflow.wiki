@@ -32,3 +32,22 @@ path 8 any n/a  naive 1  minpath 1  fam0  2  fam-found  1  name  PWY-5905
 path 10 any n/a  naive 1  minpath 1  fam0  14  fam-found  10  name  PWY-724
 path 11 any n/a  naive 1  minpath 1  fam0  9  fam-found  8  name  PWY-821
 ```
+
+
+```
+for i in $(awk '{print $14}' P121832.assembled.metacyc.minpath.kegg); do curl -S http://rest.kegg.jp/find/pathway/$i; done
+awk '{gsub("^map","",$14);print $14" #ff0000"}' P121832.assembled.metacyc.minpath.kegg > P121832.assembled.metacyc.minpath.kegg.ipath
+
+cd
+git clone https://github.com/EnvGen/metagenomics-workshop.git
+cd-
+```
+
+```
+genes.to.kronaTable.py -i for_MinPath.ec -m /home/rprops/metagenomics-workshop/reference_db/metacyc/ec.to.pwy -H /home/rprops/metagenomics-workshop/reference_db/metacyc/pwy.hierarchy -n P121832.assembled -l <(grep "minpath 1" P121832.assembled.metacyc.minpath) -o P121832.assembled.krona.metacyc.minpath.tab
+ktImportText -o P121832.assembled.krona.metacyc.minpath.html P121832.assembled.krona.metacyc.minpath.tab
+
+genes.to.kronaTable.py -i for_MinPath.ec -m /home/rprops/metagenomics-workshop/reference_db/kegg/ec.to.pwy -H /home/rprops/metagenomics-workshop/reference_db/kegg/pwy.hierarchy -n P121832.assembled -l <(grep "minpath 1" P121832.assembled.metacyc.minpath) -o P121832.assembled.krona.kegg.minpath.tab
+ktImportText -o P121832.assembled.krona.kegg.minpath.html P121832.assembled.krona.kegg.minpath.tab
+
+```
