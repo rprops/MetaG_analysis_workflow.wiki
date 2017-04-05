@@ -17,3 +17,18 @@ awk -F "\t" '{print $1 "\t" $3}' 121832.assembled.EC > for_MinPath.ec
 sed -i "s/EC://g" for_MinPath.ec
 MinPath1.2.py -any for_MinPath.ec -map /home/rprops/MinPath/data/ec2path -report report.metacyc.minpath
 ```
+
+Ouput has following format:
+```
+[rprops@nyx7010 IMG_annotation_co-assembly]$ head P121832.assembled.metacyc.minpath
+path 1 any n/a  naive 1  minpath 1  fam0  5  fam-found  5  name  PWY0-1479
+path 2 any n/a  naive 1  minpath 1  fam0  39  fam-found  23  name  PWY-6146
+path 3 any n/a  naive 1  minpath 1  fam0  4  fam-found  2  name  ASPASN-PWY
+path 4 any n/a  naive 1  minpath 1  fam0  8  fam-found  8  name  BRANCHED-CHAIN-AA-SYN-PWY
+path 5 any n/a  naive 1  minpath 1  fam0  17  fam-found  16  name  COMPLETE-ARO-PWY
+path 6 any n/a  naive 1  minpath 1  fam0  18  fam-found  15  name  P4-PWY
+path 7 any n/a  naive 1  minpath 1  fam0  4  fam-found  3  name  PWY-3481
+path 8 any n/a  naive 1  minpath 1  fam0  2  fam-found  1  name  PWY-5905
+path 10 any n/a  naive 1  minpath 1  fam0  14  fam-found  10  name  PWY-724
+path 11 any n/a  naive 1  minpath 1  fam0  9  fam-found  8  name  PWY-821
+```
