@@ -6,7 +6,7 @@ Add Minpath to `.bashrc`
 ```
 PATH=$PATH:"/home/usr/MinPath"
 ```
-Before running:
+Before running type:
 ```
 export MinPath=/home/rprops/MinPath
 ```
