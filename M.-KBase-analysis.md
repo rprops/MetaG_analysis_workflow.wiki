@@ -1,6 +1,4 @@
 # Pangenome analysis
-1. Convert genomes from fasta to genbank format using `genometools`
+1. Import genomes after annotation with IMG via the `push to KBase` option
 ```
-module load genometools
-gt convertseq sample.fasta sample.gbk
 ```
