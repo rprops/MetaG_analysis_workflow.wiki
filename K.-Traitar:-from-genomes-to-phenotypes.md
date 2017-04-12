@@ -12,7 +12,7 @@ BetIa_bin-contigs.fa    BetIa_bin       environment_1
 bacIa_vizbin2-contigs.fa        bacIa_vizbin2   environment_2
 ```
 
-Then run `traitar` with `c` being the number of processors:
+Then run `traitar` with `-c` being the number of processors:
 ```
 traitar phenotype path/to/genomefastas sample_list.tsv from_nucleotides output -c 20
 ```
