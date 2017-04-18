@@ -21,7 +21,7 @@ samtools index reads_pe_primary.sort.bam
 recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 ```
 
-We can then functionally annotate the genes on the reconstructed plasmids. We use Prokka (requires `Bioperl  1.006002` or higher) for this:
+We can then annotate the plasmid genes with functions. We use Prokka (requires `Bioperl  1.006002` or higher) for this:
 ```
 prokka k99.cycs.fasta --outdir prokka --norrna --notrna --metagenome --cpus 20
 ```
