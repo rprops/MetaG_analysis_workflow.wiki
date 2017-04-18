@@ -12,7 +12,7 @@ samtools
 bwa
 recycler
 megahit
-prokka # requires BioPerl v1.06 or higher
+prokka # requires BioPerl v1.6 or higher
 ```
 
 ```
