@@ -21,13 +21,11 @@ samtools index reads_pe_primary.sort.bam
 recycle.py -g k99.fastg -k 99 -b reads_pe_primary.sort.bam -i False
 ```
 
-We can then functionally annotate the genes on the reconstructed plasmids. We use Prokka for this:
+We can then functionally annotate the genes on the reconstructed plasmids. We use Prokka (requires `Bioperl  1.006002` or higher) for this:
 ```
 prokka k99.cycs.fasta --outdir prokka --norrna --notrna --metagenome --cpus 20
 ```
-The output from Prokka (requires `Bioperl  1.006002` or higher) can then directly be used in Krona for evaluation of the functional genes.
-```
-```
+
 Then annotate the enzymes (EC numbers) using the list of all enzymes found in the genbank file and use rest-style KEGG API to generate names from EC numbers:
 ```
 # Code from here: http://userweb.eng.gla.ac.uk/umer.ijaz/bioinformatics/annotation.html#ONELINERS
