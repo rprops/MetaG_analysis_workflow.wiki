@@ -23,4 +23,4 @@ Example usage:
 ```
 bash recycler.sh Sample-16 fastq_pairs_R1 fastq_pairs_R2
 ```
-with `Sample-16` the sample directory, `fastq_pairs_R1` and `fastq_pairs_R2` are the patterns in front of `.fastq` that indicate the read `fastq` files.
+with `Sample-16` the sample directory which contains the `fastq` files, `fastq_pairs_R1` and `fastq_pairs_R2` are the patterns in front of `.fastq` that indicate the read `fastq` files.
