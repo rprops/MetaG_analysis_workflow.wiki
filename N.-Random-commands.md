@@ -28,7 +28,7 @@ dat_new <- data.ANI[row.order, col.order] # re-order matrix accoring to clusteri
 
 # melt to dataframe
 df_molten_dat <- melt(as.matrix(dat_new)) # reshape into dataframe
-names(df_molten_dat)[c(1:2)] <- c("bin1", "bin2")
+names(df_molten_dat)[c(1:3)] <- c("bin1", "bin2", "ANI")
 
 # make plot
 p1 <- ggplot(data = df_molten_dat,
