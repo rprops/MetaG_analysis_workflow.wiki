@@ -8,7 +8,7 @@ echo $i
 cd $i
         # Check if file *R1.fastq exists
         if [ -e *.R1.fastq ]; then
-        # Remove fastqs with derep_scythe_sickle_ pattern
+        # Remove fastqs except the ones with the derep_scythe_sickle_ pattern
         ls *.fastq | grep -v "derep_scythe_sickle_*" | xargs rm
    fi
 cd -
