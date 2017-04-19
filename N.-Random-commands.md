@@ -5,7 +5,7 @@ Then run it as such:
 ```
 average_nucleotide_identity.py -i bins -o bins/ANIb_output -m ANIb -g -v 2>&1 >error.log
 ```
-with `bins` being your bin folder, `ANI_output` the output folder, `ANIb` being on of the four methods of ANI computation, and `-g` requesting for heatmap plot. `-v` runs it in verbose mode so that the `error.log` gets directed all this info.
+with `bins` being your bin folder, `ANI_output` the output folder, `ANIb` being one of the four methods of ANI computation, and `-g` requesting for heatmap plot. `-v` runs it in verbose mode so that the `error.log` gets directed all this info.
 
 You can then use this R batch script (heatmap_ANI.R) to generate a prettier and more clear heatmap of the ANI. You need the `ggplot2` and `reshape` packages installed.
 ```R
