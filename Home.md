@@ -1,1 +1,1 @@
-Welcome to the DESMAN wiki!
+Welcome to the wiki for metagenomic analysis.
