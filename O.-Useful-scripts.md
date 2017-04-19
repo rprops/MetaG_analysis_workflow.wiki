@@ -1,5 +1,5 @@
-1. Cleanup directory
-This script goes through the directories in the current working directory and removes specific files.
+# 1. Cleanup directories
+This script goes through the directories in the current working directory and removes specific files. It first checks whether a specific file is present before removing other files. By changing the `-e` flag to `-d` it checks for the presence of a specific sub directory before removing the files with a designated pattern.
 ```
 #!/bin/bash
 set -e
