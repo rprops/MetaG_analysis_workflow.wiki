@@ -32,12 +32,12 @@ names(df_molten_dat)[c(1:3)] <- c("bin1", "bin2", "ANI")
 
 # make plot
 p1 <- ggplot(data = df_molten_dat,
-       aes(x = bin1, y = bin2, fill = value)) + 
+       aes(x = bin1, y = bin2, fill = ANI)) + 
   geom_raster() +
   scale_fill_distiller(palette = "RdYlBu", limits=c(0.9, 1)) +
   theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
   ggtitle("Clustered ggplot heatmap")+
-  geom_text(aes(label = round(value, 2)))+
+  geom_text(aes(label = round(ANI, 2)))+
   theme(axis.title=element_text(size=16), strip.text.x=element_text(size=16),
         legend.title=element_text(size=15), legend.text=element_text(size=14),
         axis.text = element_text(size=14), title=element_text(size=20),
