@@ -13,5 +13,11 @@ cd $i
    fi
 cd -
 done
+```
 
+# 2. One-liners
+
+Compress whole directory
+```
+tar -zcvf archive.tar.gz directory/ 
 ```
