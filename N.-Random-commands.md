@@ -9,7 +9,7 @@ with `bins` being your bin folder, `ANI_output` the output folder, `ANIb` being 
 
 You can then use this R batch script to generate a prettier and more clear heatmap of the ANI. You need the `ggplot2` and `reshape` packages installed.
 
-```
+```R
 library("ggplot2")
 library("reshape")
 
