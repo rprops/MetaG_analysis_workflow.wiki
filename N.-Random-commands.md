@@ -9,7 +9,7 @@ with `bins` being your bin folder, `ANI_output` the output folder, `ANIb` being 
 
 You can then use this R batch script (heatmap_ANI.R) to generate a prettier and more clear heatmap of the ANI. You need the `ggplot2` and `reshape` packages installed.
 ```R
-heatmap_ANI.R path/to/ANIb_percentage_identity.tab
+Rscript heatmap_ANI.R path/to/ANIb_percentage_identity.tab
 ```
 ```R
 library("ggplot2")
@@ -49,3 +49,5 @@ png("Heatmap_ANI_highres.png", width=15, height=15, units="in", pointsize=12, re
 p1
 dev.off()
 ```
+Example output:
+![heatmap_ani_highres](https://cloud.githubusercontent.com/assets/19682548/25191058/4e652a9a-24fc-11e7-8921-75088aa6d7b7.png)
