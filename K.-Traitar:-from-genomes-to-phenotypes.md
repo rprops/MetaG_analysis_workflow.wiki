@@ -17,3 +17,7 @@ Then run `traitar` with `-c` being the number of processors:
 traitar phenotype path/to/genomefastas sample_list.tsv from_nucleotides output -c 20
 ```
 
+Example output:
+
+![image](https://cloud.githubusercontent.com/assets/19682548/25242859/1b0f59a4-25c9-11e7-9a50-18898b60c0bb.png)
+
