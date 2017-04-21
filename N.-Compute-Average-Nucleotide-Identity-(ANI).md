@@ -1,7 +1,7 @@
 # 1. Compute ANI between bins with `pyani`
 Get it from [here](https://github.com/widdowquinn/pyani). 
 
-Then run it as such (Make sure to have `ncbi-blast` loaded):
+Then run it as such (Make sure to have `ncbi-blast` and `python3` loaded):
 ```
 average_nucleotide_identity.py -i bins -o bins/ANIb_output -m ANIb -g -v 2>&1 >error.log
 ```
