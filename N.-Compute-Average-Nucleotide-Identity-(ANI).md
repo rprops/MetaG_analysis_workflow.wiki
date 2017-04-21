@@ -1,5 +1,5 @@
 # 1. Compute ANI between bins with `pyani`
-Get it from [here](https://github.com/widdowquinn/pyani)
+Get it from [here](https://github.com/widdowquinn/pyani). Make sure to have `ncbi-blast` loaded.
 
 Then run it as such:
 ```
