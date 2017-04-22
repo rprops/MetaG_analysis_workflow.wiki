@@ -1,4 +1,4 @@
-# Analysing IMG output
+# Analysing IMG output for the **Metagenome annotation**
 
 Make sure to have [MinPath](http://omics.informatics.indiana.edu/MinPath/) installed.
 
@@ -56,3 +56,13 @@ genes.to.kronaTable.py -i for_MinPath.ec -m /home/rprops/metagenomics-workshop/r
 ktImportText -o P121832.assembled.krona.kegg.minpath.html P121832.assembled.krona.kegg.minpath.tab
 
 ```
+
+
+# Analysing IMG output for the **Genome from metagenome annotation**
+
+Use the KO annotation file (`*.ko.tab.txt`):
+```
+awk -F "\t" '{print $10}' 2724679690.ko.tab.txt | sed "s/KO://g" | awk '{print $0, "#ff0000"}' > 2724679690.ko.tab.txt_IPATH
+```
+Upload this file to iPath.
+
