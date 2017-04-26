@@ -1,4 +1,5 @@
-Paper can be found [here](https://academic.oup.com/bioinformatics/article/33/4/475/2623362/Recycler-an-algorithm-for-detecting-plasmids-from)  
+Paper can be found [here](https://academic.oup.com/bioinformatics/article/33/4/475/2623362/Recycler-an-algorithm-for-detecting-plasmids-from). However first read [this](http://biorxiv.org/content/early/2017/03/28/086744) to understand the limitations for large plasmid reconstruction.
+
 Install (requires python-anaconda2/201607 loaded)
 ```
 git clone https://github.com/rozovr/Recycler.git
