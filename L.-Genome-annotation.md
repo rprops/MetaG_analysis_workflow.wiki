@@ -66,5 +66,42 @@ awk -F "\t" '{print $10}' 2724679690.ko.tab.txt | sed "s/KO://g" | awk '{print $
 ```
 Upload this file to iPath.
 
-For STAMPS analysis get the profile files from here: https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=AbundanceProfiles&page=mergedForm
+For `STAMP` analysis get the profile files from here: https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=AbundanceProfiles&page=mergedForm
+
+After installation on Windows make sure to move the `data` directory to the right place (this is a known unresolved [issue](https://github.com/dparks1134/STAMP/issues/15).
+
+Then format the output with this RScript for compatibility with `STAMP`:
+```R
+userprefs <- commandArgs(trailingOnly = TRUE)
+file_name <- userprefs[1]
+file_output <- userprefs[2]
+
+return_first <- function(x){
+  y <- x[1]
+  return(y)
+}
+
+df <- read.delim(file_name)
+dim(df)
+
+# temp files
+tmp1 <- do.call(rbind,by(df[, 3:ncol(df)], INDICES = factor(df$Func_name), 
+                 FUN = colSums))
+
+tmp2 <- aggregate(Func_id~Func_name, data = df, FUN = return_first)
+
+# merge
+output <- cbind(tmp2, tmp1)
+output <- output[,c(2,1,3:ncol(output))]
+
+# write
+write.table(output, file = file_output, sep = "\t", row.names = FALSE, quote=FALSE)
+```
+
+Usage: 
+```
+format_STAMP.R input_name desire_outputname
+```
+
+
 
