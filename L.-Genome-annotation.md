@@ -100,7 +100,7 @@ write.table(output, file = file_output, sep = "\t", row.names = FALSE, quote=FAL
 
 Usage: 
 ```
-format_STAMP.R input_name desire_outputname
+format_STAMP.R input_name desired_outputname
 ```
 
 
