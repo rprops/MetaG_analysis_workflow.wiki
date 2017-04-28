@@ -105,7 +105,7 @@ format_STAMP.R input_name desired_outputname
 
 
 ## 2. Visualizing GC content in genes (CDS)
-Install [easyGgplot2](http://www.sthda.com/english/wiki/easyggplot2#install-and-load-easyggplot2-package) and run the following R script on one or multiple gff files you get from IMG. This will generate a figure showing the distribution across all genes per genome.
+Install [easyGgplot2](http://www.sthda.com/english/wiki/easyggplot2#install-and-load-easyggplot2-package) and run the following R script on one or multiple gff files you get from IMG. This will generate a figure showing the distribution across all genes per genome. This also generate a tab separated file matching sequence ID and GC% (`seqid_GC.tsv`) for mapping GC content of a gene to its function (see below)
 
 ```
 Rscript gc_plot.R 121950.assembled.gff 121951.assembled.gff
@@ -123,16 +123,32 @@ for(i in userprefs){
   d <- cbind(d1[,1], d2[,c(1,3)])
   colnames(d) <- c("contig", "contig_geneID", "GC")
   
+  # Remove unwanted characters
   d$GC <- gsub(d$GC, pattern = "gc_cont=", replacement = "")
+  d$contig_geneID <- gsub(d$contig_geneID, pattern = "ID=", replacement = "")
+  d$contig_geneID <- gsub(d$contig_geneID, pattern = ".", replacement = "",
+                          fixed = TRUE)
   d$GC <- as.numeric(d$GC); d <- d[!is.na(d$GC),]
   d <- data.frame(d, Genome = rep(i, nrow(d)))
   
   if(i!=userprefs[1]) d.tot <- rbind(d.tot, d) else d.tot <- d
 }
 
+# Export data
+write.table(d.tot, "seqid_GC.tsv", row.names = FALSE).
+
+# Plot
 png("GC_inGenes.png", res = 500, height = 5, width = 6, units = "in")
 ggplot2.histogram(data = d.tot, xName = 'GC',
                   groupName = 'Genome', alpha = 0.5,
                   legendPosition = "top", binwidth = 0.01)
 dev.off()
 ```
+
+# 3. Link GC content to annotation
+
+Generate gene_oid to seq_id:
+```
+grep ">" 2724679690.genes.faa | sed "s/>//g" | awk '{print $1, $2}' > gene_oid_2_seq_id.txt
+``` 
+
