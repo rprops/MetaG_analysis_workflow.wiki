@@ -98,4 +98,23 @@ df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres &
 
 # Export final dataframe
 write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE, row.names = FALSE)
+
+# Plot
+p1 <- ggplot(data = df_molten_total_redundant,
+             aes(x = bin1, y = bin2, fill = ANI)) + 
+  geom_raster() +
+  scale_fill_distiller(palette = "RdYlBu", limits=c(0.9, 1)) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+  ggtitle("Heatmap of redundant bins")+
+  geom_text(aes(label = round(ANI, 2)))+
+  theme(axis.title=element_text(size=16), strip.text.x=element_text(size=16),
+        legend.title=element_text(size=15), legend.text=element_text(size=14),
+        axis.text = element_text(size=14), title=element_text(size=20),
+        strip.background=element_rect(fill=adjustcolor("lightgray",0.2))
+  )
+
+# export plot
+png("Heatmap_ANI_redundant.png", width=15, height=15, units="in", pointsize=12, res=500)
+p1
+dev.off()
 ```
