@@ -72,6 +72,7 @@ After installation on Windows make sure to move the `data` directory to the righ
 
 Then format the output with this RScript for compatibility with `STAMP`:
 ```R
+#!/usr/bin/env Rscript
 userprefs <- commandArgs(trailingOnly = TRUE)
 file_name <- userprefs[1]
 file_output <- userprefs[2]
@@ -112,6 +113,7 @@ Rscript gc_plot.R 121950.assembled.gff 121951.assembled.gff
 ```
 
 ```R
+#!/usr/bin/env Rscript
 library(easyGgplot2)
 
 userprefs <- commandArgs(trailingOnly = TRUE)
