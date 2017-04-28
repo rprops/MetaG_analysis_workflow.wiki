@@ -2,6 +2,7 @@
 Get it from [here](https://github.com/widdowquinn/pyani). 
 
 Then run it as such (Make sure to have `ncbi-blast` and `python3` loaded):
+(you can also use [mummer](https://github.com/gmarcais/mummer/blob/master/INSTALL.md) to do this with `-m ANIm`)
 ```
 average_nucleotide_identity.py -i bins -o bins/ANIb_output -m ANIb -g -v 2>&1 >error.log
 ```
