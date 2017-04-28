@@ -64,12 +64,12 @@ Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_ali
 userprefs <- commandArgs(trailingOnly = TRUE)
 file_ANI <- userprefs[1]
 file_cov <- userprefs[2]
-ANI_thres <- userprefs[3]
-cov_thres <- userprefs[4]
+ANI_thres <- as.numeric(userprefs[3])
+cov_thres <- as.numeric(userprefs[4])
 
 # read data
-df_ANI <- read.table(file_ANI)
-df_cov <- read.table(file_cov)
+df_ANI <- read.table(file_ANI, stringsAsFactors = FALSE)
+df_cov <- read.table(file_cov, stringsAsFactors = FALSE)
 
 # to long format
 df_molten_ANI <- reshape2::melt(as.matrix(df_ANI))
@@ -80,8 +80,8 @@ df_molten_ANI$interaction <- paste(df_molten_ANI$Var1, " - ", df_molten_ANI$Var2
 df_molten_cov$interaction <- paste(df_molten_cov$Var1, " - ", df_molten_cov$Var2)
 
 # Remove self comparisons
-df_molten_ANI <- df_molten_ANI[df_molten_ANI$Var1 != df_molten_ANI$Var2, ]
-df_molten_cov <- df_molten_cov[df_molten_cov$Var1 != df_molten_cov$Var2, ]
+df_molten_ANI <- df_molten_ANI[as.character(df_molten_ANI$Var1) != as.character(df_molten_ANI$Var2), ]
+df_molten_cov <- df_molten_cov[as.character(df_molten_cov$Var1) != as.character(df_molten_cov$Var2), ]
 df_molten_ANI <- droplevels(df_molten_ANI)
 df_molten_cov <- droplevels(df_molten_cov)
 
@@ -91,7 +91,7 @@ df_molten_total <- df_molten_total[, c(4,3,7,1,2)]
 colnames(df_molten_total) <- c("Comparison", "ANI", "Coverage", "bin1", "bin2")
 
 # Remove bins that do not meet user-specified thresholds
-df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres & 
+df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres &
                                                df_molten_total$Coverage > cov_thres, ]
 
 # Export final dataframe
