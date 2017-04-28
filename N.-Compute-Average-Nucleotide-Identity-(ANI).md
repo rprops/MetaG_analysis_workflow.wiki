@@ -97,5 +97,5 @@ df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres &
                                                df_molten_total$Coverage > cov_thres, ]
 
 # Export final dataframe
-write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE)
+write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE, row.names = FALSE)
 ```
