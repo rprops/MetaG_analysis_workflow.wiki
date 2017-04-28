@@ -53,7 +53,12 @@ Example output:
 ![heatmap_ani_highres](https://cloud.githubusercontent.com/assets/19682548/25191058/4e652a9a-24fc-11e7-8921-75088aa6d7b7.png)
 
 
-#2. Extract redundant bins
+# 2. Extract redundant bins
+This script requires you to have `reshape2` and `dplyr` installed. Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
+
+```R
+Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_alignment_coverage.tab 0.90 0.75
+```
 
 ```R
 userprefs <- commandArgs(trailingOnly = TRUE)
