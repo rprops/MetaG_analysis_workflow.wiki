@@ -67,9 +67,6 @@ file_cov <- userprefs[2]
 ANI_thres <- userprefs[3]
 cov_thres <- userprefs[4]
 
-file_ANI <- "/Users/rprops/Desktop/ANIb_alignment_coverage.tab"
-file_cov <- "/Users/rprops/Desktop/ANIb_percentage_identity.tab"
-
 # read data
 df_ANI <- read.table(file_ANI)
 df_cov <- read.table(file_cov)
