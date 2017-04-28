@@ -14,6 +14,7 @@ You can then use this R batch script (heatmap_ANI.R) to generate a prettier and 
 Rscript heatmap_ANI.R path/to/ANIb_percentage_identity.tab
 ```
 ```R
+#!/usr/bin/env Rscript
 library("ggplot2")
 library("reshape")
 
@@ -63,6 +64,7 @@ Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_ali
 ```
 
 ```R
+#!/usr/bin/env Rscript
 userprefs <- commandArgs(trailingOnly = TRUE)
 file_ANI <- userprefs[1]
 file_cov <- userprefs[2]
