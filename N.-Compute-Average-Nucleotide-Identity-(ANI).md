@@ -7,6 +7,7 @@ average_nucleotide_identity.py -i bins -o bins/ANIb_output -m ANIb -g -v 2>&1 >e
 ```
 with `bins` being your bin folder, `ANI_output` the output folder, `ANIb` being one of the four methods of ANI computation, and `-g` requesting for heatmap plot. `-v` runs it in verbose mode so that the `error.log` gets directed all this info.
 
+# 2. Visualize with better heatmap
 You can then use this R batch script (heatmap_ANI.R) to generate a prettier and more clear heatmap of the ANI. You need the `ggplot2` and `reshape` packages installed.
 ```R
 Rscript heatmap_ANI.R path/to/ANIb_percentage_identity.tab
@@ -53,7 +54,7 @@ Example output:
 ![heatmap_ani_highres](https://cloud.githubusercontent.com/assets/19682548/25191058/4e652a9a-24fc-11e7-8921-75088aa6d7b7.png)
 
 
-# 2. Extract redundant bins
+# 3. Extract redundant bins
 This script requires you to have `reshape2` and `dplyr` installed. Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
 
 ```R
