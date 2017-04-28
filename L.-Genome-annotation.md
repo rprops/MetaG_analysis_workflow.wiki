@@ -135,7 +135,7 @@ for(i in userprefs){
 }
 
 # Export data
-write.table(d.tot, "seqid_GC.tsv", row.names = FALSE).
+write.table(d.tot, "seqid_GC.tsv", row.names = FALSE)
 
 # Plot
 png("GC_inGenes.png", res = 500, height = 5, width = 6, units = "in")
