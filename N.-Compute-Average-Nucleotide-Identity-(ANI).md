@@ -51,3 +51,47 @@ dev.off()
 ```
 Example output:
 ![heatmap_ani_highres](https://cloud.githubusercontent.com/assets/19682548/25191058/4e652a9a-24fc-11e7-8921-75088aa6d7b7.png)
+
+
+#2. Extract redundant bins
+
+```R
+userprefs <- commandArgs(trailingOnly = TRUE)
+file_ANI <- userprefs[1]
+file_cov <- userprefs[2]
+ANI_thres <- userprefs[3]
+cov_thres <- userprefs[4]
+
+file_ANI <- "/Users/rprops/Desktop/ANIb_alignment_coverage.tab"
+file_cov <- "/Users/rprops/Desktop/ANIb_percentage_identity.tab"
+
+# read data
+df_ANI <- read.table(file_ANI)
+df_cov <- read.table(file_cov)
+
+# to long format
+df_molten_ANI <- reshape2::melt(as.matrix(df_ANI))
+df_molten_cov <- reshape2::melt(as.matrix(df_cov))
+
+# Make interaction factor level for merging data
+df_molten_ANI$interaction <- paste(df_molten_ANI$Var1, " - ", df_molten_ANI$Var2)
+df_molten_cov$interaction <- paste(df_molten_cov$Var1, " - ", df_molten_cov$Var2)
+
+# Remove self comparisons
+df_molten_ANI <- df_molten_ANI[df_molten_ANI$Var1 != df_molten_ANI$Var2, ]
+df_molten_cov <- df_molten_cov[df_molten_cov$Var1 != df_molten_cov$Var2, ]
+df_molten_ANI <- droplevels(df_molten_ANI)
+df_molten_cov <- droplevels(df_molten_cov)
+
+# Merge coverage and ANI data
+df_molten_total <- dplyr::inner_join(df_molten_ANI, df_molten_cov, by = "interaction")
+df_molten_total <- df_molten_total[, c(4,3,7,1,2)]
+colnames(df_molten_total) <- c("Comparison", "ANI", "Coverage", "bin1", "bin2")
+
+# Remove bins that do not meet user-specified thresholds
+df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres & 
+                                               df_molten_total$Coverage > cov_thres, ]
+
+# Export final dataframe
+write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE)
+```
