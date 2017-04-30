@@ -150,7 +150,7 @@ dev.off()
 
 # 3. Link GC content to annotation
 
-Generate gene_oid to seq_id:
+Generate gene_oid to seq_id file (`2724679690.genes.faa` file is part of IMG output):
 ```
 grep ">" 2724679690.genes.faa | sed "s/>//g" | awk '{print $1, $2}' > gene_oid_2_seq_id.txt
 ``` 
