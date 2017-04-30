@@ -1,4 +1,4 @@
-# Analysing IMG output for the **Metagenome annotation**
+# Analysing **Metagenome annotation** by IMG
 
 Make sure to have [MinPath](http://omics.informatics.indiana.edu/MinPath/) installed.
 
