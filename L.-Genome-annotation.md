@@ -168,7 +168,6 @@ userprefs <- commandArgs(trailingOnly = TRUE)
 print(userprefs)
 
 library("dplyr")
-library("ggplot2")
 
 # Import data
 
