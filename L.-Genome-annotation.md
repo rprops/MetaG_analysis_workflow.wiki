@@ -159,7 +159,7 @@ Then run the following R script. This uses the `seqid_GC.tsv` and `gene_oid_2_se
 
 Example usage:
 ```
-RScript GC2function.R  seqid_GC.tsv gene_oid_2_seq_id.txt 2724679690.cog.tab.txt 0.75
+RScript gc2function.R  seqid_GC.tsv gene_oid_2_seq_id.txt 2724679690.cog.tab.txt 0.75
 ```
 
 ```R
