@@ -57,10 +57,10 @@ Example output:
 
 
 # 3. Extract redundant bins
-This script requires you to have `reshape2` and `dplyr` installed. Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
+This script requires you to have `reshape2` and `dplyr` installed. This script also requires the output file from `Checkm` (`lineage_wf` command) in order to add completeness estimates to the output file. Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
 
 ```R
-Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_alignment_coverage.tab 0.90 0.75
+Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_alignment_coverage.tab path/to/checkm.stats.tsv 0.90 0.75
 ```
 
 ```R
@@ -68,12 +68,21 @@ Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_ali
 userprefs <- commandArgs(trailingOnly = TRUE)
 file_ANI <- userprefs[1]
 file_cov <- userprefs[2]
-ANI_thres <- as.numeric(userprefs[3])
-cov_thres <- as.numeric(userprefs[4])
+file_checkm <- userprefs[3]
+ANI_thres <- as.numeric(userprefs[4])
+cov_thres <- as.numeric(userprefs[5])
 
 # read data
 df_ANI <- read.table(file_ANI, stringsAsFactors = FALSE)
 df_cov <- read.table(file_cov, stringsAsFactors = FALSE)
+df_checkm <- read.table(file_checkm, stringsAsFactors = FALSE, skip = 5,
+                        quote=NULL, comment='',
+                        skipNul = TRUE)
+df_checkm <- df_checkm[, c(1,2,13,14,15)]
+df_checkm1 <- df_checkm
+colnames(df_checkm1) <- c("bin1", "taxonomy", "completeness.bin1", "redundancy.bin1", "strain.hetero.bin1")
+df_checkm2 <- df_checkm[ , c(1,3,4,5)]
+colnames(df_checkm2) <- c("bin2", "completeness.bin2", "redundancy.bin2", "strain.hetero.bin2")
 
 # to long format
 df_molten_ANI <- reshape2::melt(as.matrix(df_ANI))
@@ -84,8 +93,8 @@ df_molten_ANI$interaction <- paste(df_molten_ANI$Var1, " - ", df_molten_ANI$Var2
 df_molten_cov$interaction <- paste(df_molten_cov$Var1, " - ", df_molten_cov$Var2)
 
 # Remove self comparisons
-df_molten_ANI <- df_molten_ANI[as.character(df_molten_ANI$Var1) != as.character(df_molten_ANI$Var2), ]
-df_molten_cov <- df_molten_cov[as.character(df_molten_cov$Var1) != as.character(df_molten_cov$Var2), ]
+df_molten_ANI <- df_molten_ANI[df_molten_ANI$Var1 != df_molten_ANI$Var2, ]
+df_molten_cov <- df_molten_cov[df_molten_cov$Var1 != df_molten_cov$Var2, ]
 df_molten_ANI <- droplevels(df_molten_ANI)
 df_molten_cov <- droplevels(df_molten_cov)
 
@@ -94,12 +103,17 @@ df_molten_total <- dplyr::inner_join(df_molten_ANI, df_molten_cov, by = "interac
 df_molten_total <- df_molten_total[, c(4,3,7,1,2)]
 colnames(df_molten_total) <- c("Comparison", "ANI", "Coverage", "bin1", "bin2")
 
+# Merge this data with the Checkm output
+df_molten_total <- dplyr::inner_join(df_molten_total, df_checkm1, by = "bin1")
+df_molten_total <- dplyr::inner_join(df_molten_total, df_checkm2, by = "bin2")
+
 # Remove bins that do not meet user-specified thresholds
-df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres &
+df_molten_total_redundant <- df_molten_total[df_molten_total$ANI > ANI_thres & 
                                                df_molten_total$Coverage > cov_thres, ]
 
 # Export final dataframe
-write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE, row.names = FALSE)
+write.csv(df_molten_total_redundant, paste("redundant_bins_ANI.", ANI_thres,"_COV.", cov_thres, ".csv", sep = ""), quote = FALSE,
+          row.names = FALSE)
 
 # Plot
 p1 <- ggplot(data = df_molten_total_redundant,
@@ -115,6 +129,16 @@ p1 <- ggplot(data = df_molten_total_redundant,
         strip.background=element_rect(fill=adjustcolor("lightgray",0.2))
   )
 
+ggplot(data = df_molten_total_redundant,
+             aes(x = bin1, y = completeness.bin1, fill = completeness.bin2)) + 
+  geom_point(shape = 21, size = 4) +
+  scale_fill_distiller(palette = "RdYlBu", limits=c(10, 100)) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+  theme(axis.title=element_text(size=16), strip.text.x=element_text(size=16),
+        legend.title=element_text(size=15), legend.text=element_text(size=14),
+        axis.text = element_text(size=14), title=element_text(size=20),
+        strip.background=element_rect(fill=adjustcolor("lightgray",0.2))
+  )
 # export plot
 png("Heatmap_ANI_redundant.png", width=15, height=15, units="in", pointsize=12, res=500)
 p1
