@@ -129,16 +129,6 @@ p1 <- ggplot(data = df_molten_total_redundant,
         strip.background=element_rect(fill=adjustcolor("lightgray",0.2))
   )
 
-ggplot(data = df_molten_total_redundant,
-             aes(x = bin1, y = completeness.bin1, fill = completeness.bin2)) + 
-  geom_point(shape = 21, size = 4) +
-  scale_fill_distiller(palette = "RdYlBu", limits=c(10, 100)) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
-  theme(axis.title=element_text(size=16), strip.text.x=element_text(size=16),
-        legend.title=element_text(size=15), legend.text=element_text(size=14),
-        axis.text = element_text(size=14), title=element_text(size=20),
-        strip.background=element_rect(fill=adjustcolor("lightgray",0.2))
-  )
 # export plot
 png("Heatmap_ANI_redundant.png", width=15, height=15, units="in", pointsize=12, res=500)
 p1
