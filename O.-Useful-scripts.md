@@ -26,3 +26,8 @@ Read in lines from file and do something with them:
 ```
 for sample in `cat SAMPLE_IDs`; do something; done
 ```
+
+Rename fasta headers. This code will replace the header with contig_i with `i` going from `1` to number of contigs.
+```
+awk '/^>/{print ">contig_" ++i; next}{print}' < input.fasta > input-fixed.fasta
+```
