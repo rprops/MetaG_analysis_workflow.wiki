@@ -57,7 +57,7 @@ Example output:
 
 
 # 3. Extract redundant bins
-This script requires you to have `reshape2` and `dplyr` installed. This script also requires the output file from `Checkm` (`lineage_wf` command) in order to add completeness estimates to the output file. Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
+This script requires you to have `reshape2` and `dplyr` installed. This script also requires the output file from `Checkm` (`lineage_wf` command) in order to add completeness estimates to the output file. Make sure to have deleted the last row of the `checkm` file (the dotted line). Example usage to extract bin comparisons that have an `ANI` of 90% and an alignment coverage of 75%:
 
 ```R
 Rscript extract_ANI_bins.R path/to/ANIb_percentage_identity.tab path/to/ANIb_alignment_coverage.tab path/to/checkm.stats.tsv 0.90 0.75
