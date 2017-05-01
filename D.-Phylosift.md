@@ -1,3 +1,4 @@
+# 1. Classification
 We run the separate steps because otherwise we end of with sequence IDs that are useless to link to the contig IDs. Handy for visualisation through visbin for example.
 ```
 phylosift search --threads 40 --debug --output phylosift_contigs_3000 ../contigs/removed_3000/final_contigs_c10K_3000_filtered.fa > phylosift.log 2> phylosift.err
@@ -50,4 +51,16 @@ do
    echo ./${folder}/${binFolder}/${ID}.${ext}
    phylosift all --threads $threads --output ./${folder}/phylosift_bin_${ID} ./${folder}/${binFolder}/${ID}.${ext}
 done
+```
+
+# 2. Making phylogenetic tree from genomes
+
+```
+find . -maxdepth 1 -name "*.fa" -exec phylosift search --isolate --besthit {} \;
+find . -maxdepth 1 -name "*.fna" -exec phylosift align --isolate --besthit {} \;
+```
+
+```
+find . -type f -regex '.*alignDir/concat.codon.updated.1.fasta' -exec cat {} \; | sed -r 's/\.1\..*//'  > codon_alignment.fa
+FastTree -nt -gtr < codon_alignment.fa > codon_tree.tre
 ```
