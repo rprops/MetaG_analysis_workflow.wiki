@@ -57,7 +57,7 @@ done
 
 ```
 find . -maxdepth 1 -name "*.fa" -exec phylosift search --isolate --besthit {} \;
-find . -maxdepth 1 -name "*.fna" -exec phylosift align --isolate --besthit {} \;
+find . -maxdepth 1 -name "*.fa" -exec phylosift align --isolate --besthit {} \;
 ```
 
 ```
