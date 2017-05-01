@@ -21,3 +21,8 @@ Compress whole directory
 ```
 tar -zcvf archive.tar.gz directory/ 
 ```
+
+Read in lines from file and do something with them:
+```
+for sample in `cat SAMPLE_IDs`; do something; done
+```
