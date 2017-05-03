@@ -1,0 +1,5 @@
+Software requires:
+```
+muscle
+paml
+```
