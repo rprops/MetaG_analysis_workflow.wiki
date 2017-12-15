@@ -1,6 +1,12 @@
 # Format files
 We apply the DESMAN pipeline to a single Metagenome Assembled Genome (MAG) of interest. We also start from the IMG formatted fasta file. Code is adapted from the [DESMAN tutorial](https://github.com/chrisquince/StrainMetaSim).
 
+Make sure you have the `ipython` debugger (`ipdb`) installed:
+```
+pip install --user ipdb
+```
+
+
 ```
 # Start by removing everything after first space in header of fasta file.
 awk '{print $1}' MAG8.SU-M110-DCMD.fa > MAG8.SU-M110-DCMD-simplified.fa
