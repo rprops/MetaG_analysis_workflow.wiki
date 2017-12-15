@@ -62,4 +62,17 @@ for bamfile in *.sorted.MAG8.bam
 	done
 ```
 
+# Variant calling
+```
+# Get core COGs
+/home/rprops/DESMAN/scripts/SelectContigsPos.pl /home/rprops/StrainMetaSim/config/cogs.txt < MAG8.SU-M110-DCMD.cogs > MAG8.SU-M110-DCMD_core.cogs
+
+# Get frequency counts
+python /home/rprops/DESMAN/scripts/ExtractCountFreqGenes.py MAG8.SU-M110-DCMD_core.cogs ./SplitBam/ReadcountFilter --output_file ./Variants/MAG8_scg.freq > ./Variants/MAG8.log.txt&
+
+# Variant detection
+cd Variants
+# ipdb needs to be installed 
+python /home/rprops/DESMAN/desman/Variant_Filter.py MAG8_scg.freq -p -o MAG8_scg -m 1.0 -f 25.0 -c -sf 0.80 -t 2.5 > MAG8_scg.freq.vout
+```
 # Run DESMAN
