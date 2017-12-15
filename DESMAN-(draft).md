@@ -43,4 +43,17 @@ do
 done
 ```
 
+```
+mkdir  ReadcountFilter
+for bamfile in *.sorted.MAG8.bam
+	do
+        stub=${bamfile%.bam}
+            
+        echo $stub
+
+        (samtools index $bamfile; bam-readcount -w 1 -q 20 -l "../MAG8.SU-M110-DCMD_contigs.tsv" -f ../MAG8.SU-M110-DCMD-simplified.fa $bamfile 2> ReadcountFilter/${stub}.err > ReadcountFilter/${stub}.cnt)&
+    
+	done
+```
+
 # Run DESMAN
