@@ -14,16 +14,33 @@ export COGSDB_DIR=/scratch/vdenef_fluxm/rprops/DESMAN/DESMAN_MAG8/rpsblast_cog_d
 
 Now we assign COGs and genes to contigs using one of these scripts:
 
+# Annotate genes
 cd $COMPLEXSIMWD/Annotate
 python /home/rprops/DESMAN/scripts/ExtractCogs.py -b MAG8.out --cdd_cog_file /home/rprops/CONCOCT/scgs/cdd_to_cog.tsv -g MAG8.SU-M110-DCMD.gff > MAG8.SU-M110-DCMD.cogs
 python /home/rprops/DESMAN/scripts/ExtractGenes.py -g MAG8.SU-M110-DCMD.gff > MAG8.SU-M110-DCMD.genes
 cd ..
 
-python /home/rprops/DESMAN/scripts/Lengths.py -i MAG8.SU-M110-DCMD.faa > MAG8.SU-M110-DCMD.len
+# Get contig lengths
+python /home/rprops/DESMAN/scripts/Lengths.py -i MAG8.SU-M110-DCMD-simplified.fa > MAG8.SU-M110-DCMD.len
 
+# Split bam files
 grep ">" MAG8.SU-M110-DCMD-simplified.fa | sed 's/>//g' > MAG8.SU-M110-DCMD_contigs.txt
 /home/rprops/StrainMetaSim/scripts/AddLengths.pl MAG8.SU-M110-DCMD.len < MAG8.SU-M110-DCMD_contigs.txt > MAG8.SU-M110-DCMD_contigs.tsv
-mkdir SplitBam/${cluster}
+
+mkdir SplitBam
+```
+Split bam files into MAG-specific bam files
+```
+#!/bin/bash
+set -e
+
+for sample_bam in `ls /scratch/vdenef_fluxm/rprops/DESMAN/metaG/vizbin_rebin_anvio_v230/map/*.sorted.bam`
+do
+        stub1=${sample_bam##*/}
+        stub=${stub1%.sorted.bam}
+        echo $stub
+        samtools view -bhL MAG8.SU-M110-DCMD_contigs.tsv $sample_bam > ./SplitBam/${stub}.sorted.MAG8.bam
+done
 ```
 
 # Run DESMAN
