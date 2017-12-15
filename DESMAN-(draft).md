@@ -1,5 +1,5 @@
 # Format files
-We apply the DESMAN pipeline to a single Metagenome Assembled Genome (MAG) of interest. We also start from the IMG formatted fasta file.  
+We apply the DESMAN pipeline to a single Metagenome Assembled Genome (MAG) of interest. We also start from the IMG formatted fasta file. Code is adapted from the [DESMAN tutorial](https://github.com/chrisquince/StrainMetaSim).
 
 ```
 # Start by removing everything after first space in header of fasta file.
