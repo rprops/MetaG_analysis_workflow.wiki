@@ -67,8 +67,12 @@ for bamfile in *.sorted.MAG8.bam
 # Get core COGs
 /home/rprops/DESMAN/scripts/SelectContigsPos.pl /home/rprops/StrainMetaSim/config/cogs.txt < MAG8.SU-M110-DCMD.cogs > MAG8.SU-M110-DCMD_core.cogs
 
+# Don't forget to zip .cnt files
+gzip ./SplitBam/ReadcountFilter/*cnt
+
 # Get frequency counts
 python /home/rprops/DESMAN/scripts/ExtractCountFreqGenes.py MAG8.SU-M110-DCMD_core.cogs ./SplitBam/ReadcountFilter --output_file ./Variants/MAG8_scg.freq > ./Variants/MAG8.log.txt&
+  
 
 # Variant detection
 cd Variants
