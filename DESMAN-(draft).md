@@ -82,7 +82,13 @@ python /home/rprops/DESMAN/desman/Variant_Filter.py MAG8_scg.freq -p -o MAG8_scg
 # Run DESMAN  
 * Make sure to have `gsl` and `ncbi-blast` loaded.
 
+# Format for visualization of optimal number of strains
 ```
 cat */fit.txt | cut -d"," -f2- > Dev.csv
 sed -i '1iH,G,LP,Dev' Dev.csv 
+```
+
+# plot posterior deviance vs. number of strains
+```
+/home/rprops/DESMAN/desman/scripts/PlotDev.R -l RunDesman/Dev.csv -o RunDesman/Dev.pdf
 ```
