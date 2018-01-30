@@ -80,4 +80,4 @@ cd Variants
 python /home/rprops/DESMAN/desman/Variant_Filter.py MAG8_scg.freq -p -o MAG8_scg -m 1.0 -f 25.0 -c -sf 0.80 -t 2.5 > MAG8_scg.freq.vout
 ```
 # Run DESMAN  
-* Make sure to have `gsl` loaded.
+* Make sure to have `gsl` and `ncbi-blast` loaded.
