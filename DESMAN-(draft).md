@@ -81,3 +81,4 @@ python /home/rprops/DESMAN/desman/Variant_Filter.py MAG8_scg.freq -p -o MAG8_scg
 ```
 # Run DESMAN  
 * Make sure to have `gsl` and `ncbi-blast` loaded.
+
