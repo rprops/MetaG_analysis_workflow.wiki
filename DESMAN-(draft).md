@@ -92,3 +92,8 @@ sed -i '1iH,G,LP,Dev' Dev.csv
 ```
 /home/rprops/DESMAN/desman/scripts/PlotDev.R -l RunDesman/Dev.csv -o RunDesman/Dev.pdf
 ```
+
+# Verify robust number of strains
+```
+python /home/rprops/DESMAN/desman/scripts/resolvenhap.py ClusterEC
+```
