@@ -90,10 +90,10 @@ sed -i '1iH,G,LP,Dev' Dev.csv
 
 # plot posterior deviance vs. number of strains
 ```
-/home/rprops/DESMAN/desman/scripts/PlotDev.R -l RunDesman/Dev.csv -o RunDesman/Dev.pdf
+/home/rprops/DESMAN/scripts/PlotDev.R -l Dev.csv -o Dev.pdf
 ```
 
 # Verify robust number of strains
 ```
-python /home/rprops/DESMAN/desman/scripts/resolvenhap.py ClusterEC
+python /home/rprops/DESMAN/scripts/resolvenhap.py ClusterEC
 ```
