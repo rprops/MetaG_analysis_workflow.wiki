@@ -1,5 +1,5 @@
 # Format files
-We apply the DESMAN pipeline to a single Metagenome Assembled Genome (MAG) of interest. We also start from the IMG formatted fasta file. Code is adapted from the [DESMAN tutorial](https://github.com/chrisquince/StrainMetaSim).
+We apply the DESMAN pipeline to a single Metagenome Assembled Genome (MAG) of interest. We cannot start from the IMG formatted fasta file as the read mapping usually was performed with the original contig fasta file. Will need mapping file from IMG to associate variant positions to annotated contigs. Code is adapted from the [DESMAN tutorial](https://github.com/chrisquince/StrainMetaSim).
 
 Make sure you have the `ipython` debugger (`ipdb`) installed:
 ```
