@@ -97,3 +97,33 @@ sed -i '1iH,G,LP,Dev' Dev.csv
 ```
 python /home/rprops/DESMAN/scripts/resolvenhap.py ClusterEC
 ```
+
+# Infer accessory genomes
+
+```
+# Then we collate the count files together filtering to genes greater than 500bp:
+python /home/rprops/DESMAN/scripts/ExtractCountFreqGenes.py -g ../../Genome/MAG8.SU-M110-DCMD.genes ../../SplitBam/ReadcountFilter --output_file Cluster_esc3.freq 
+
+# The -g flag here tells the script to expect gene positions in a slightly different format to the cog file used above. 
+# Now we find variants again, this time insisting on a minimum frequency of 3% and not filtering on sample coverage:
+mkdir VariantsAll
+cd VariantsAll
+mv ../Cluster_esc3.freq .
+python /home/rprops/DESMAN/desman/Variant_Filter.py Cluster_esc3.freq -m 0.0 -v 0.03
+cd ..
+
+# To assign contigs we also need individual gene coverages, for consistency we generate these from the aggregated count files:
+cd VariantsAll
+python /home/rprops/DESMAN/scripts/CalcGeneCov.py Cluster_esc3.freq > Cluster_esc3_gene_cov.csv
+
+# Get list of core COGs:
+cut -d"," -f5 ../../../Genome/MAG8.SU-M110-DCMD_core.cogs > MAG8.SU-M110-DCMD_core_genes.txt
+
+# Calculate coverage on core genes:
+python /home/rprops/DESMAN/scripts/CalcDelta.py Cluster_esc3_gene_cov.csv MAG8.SU-M110-DCMD_core_genes.txt MAG8.SU-M110-DCMD_core
+
+# Then we run the gene/contig assignment algorithm.
+export SEL_RUN=../MAG8_scg_F_10_5
+nohup python /home/rprops/DESMAN/desman/GeneAssign.py MAG8.SU-M110-DCMD_coremean_sd_df.csv $SEL_RUN/Gamma_star.csv Cluster_esc3_gene_cov.csv $SEL_RUN/Eta_star.csv -m 20 -v outputsel_var.csv -o MAG8.SU-M110-DCMD --assign_tau > MAG8.SU-M110-DCMD.cout&
+
+```
