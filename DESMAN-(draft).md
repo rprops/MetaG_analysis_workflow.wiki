@@ -127,3 +127,15 @@ export SEL_RUN=../MAG8_scg_F_10_5
 nohup python /home/rprops/DESMAN/desman/GeneAssign.py MAG8.SU-M110-DCMD_coremean_sd_df.csv $SEL_RUN/Gamma_star.csv Cluster_esc3_gene_cov.csv $SEL_RUN/Eta_star.csv -m 20 -v outputsel_var.csv -o MAG8.SU-M110-DCMD --assign_tau > MAG8.SU-M110-DCMD.cout&
 
 ```
+
+This should generate the following output files.
+
+*_log_file.txt: A log file
+
+*eta_df.csv: The assignments from NMF unmanipulated useful for identifying multicopy genes.
+
+*etaD_df.csv: As above but discretised NMF predictions.
+
+*etaS_df.csv: Predictions from the Gibbs sampler selecting run with maximum log posterior.
+
+*etaM_df.csv: Mean log posterior predictions from Gibbs sampler.
