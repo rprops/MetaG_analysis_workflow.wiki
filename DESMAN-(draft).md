@@ -6,7 +6,7 @@ Make sure you have the `ipython` debugger (`ipdb`) installed:
 pip install --user ipdb
 ```
 
-**Notice:** If the `AddLengths.pl` script returns wrongly formatted file e.g., not something like `contig_x 1 1293` then run `dos2unix *.fa`
+**Notice:** If the `AddLengths.pl` script returns wrongly formatted file e.g., not something like `contig_x 1 1293` then run `dos2unix *`
 
 ```
 # Start by removing everything after first space in header of fasta file.
