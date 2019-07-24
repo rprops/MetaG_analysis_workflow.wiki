@@ -113,22 +113,32 @@ MAG=${contig_list%-simplified_contigs.tsv}
 done
 ```
 
-# Variant calling
+---- STEP 5 ---
+
 ```
-# Get core COGs
-/home/rprops/DESMAN/scripts/SelectContigsPos.pl /home/rprops/StrainMetaSim/config/cogs.txt < MAG8.SU-M110-DCMD.cogs > MAG8.SU-M110-DCMD_core.cogs
+#!/bin/bash
+set -e
 
-# Don't forget to zip .cnt files
-gzip ./SplitBam/ReadcountFilter/*cnt
+if [ ! -d "./Variants" ];
+then
+        mkdir ./Variants;
+fi
+for contig_list in `ls *-simplified_contigs.tsv`
+do
+        MAG=${contig_list%-simplified_contigs.tsv}
 
-# Get frequency counts
-python /home/rprops/DESMAN/scripts/ExtractCountFreqGenes.py MAG8.SU-M110-DCMD_core.cogs ./SplitBam/ReadcountFilter --output_file ./Variants/MAG8_scg.freq > ./Variants/MAG8.log.txt&
-  
+        if [ ! -d "./Variants/{MAG}" ];
+        then
+        mkdir ./Variants/${MAG};
+        fi
 
-# Variant detection
-cd Variants
-# ipdb needs to be installed 
-python /home/rprops/DESMAN/desman/Variant_Filter.py MAG8_scg.freq -p -o MAG8_scg -m 1.0 -f 25.0 -c -sf 0.80 -t 2.5 > MAG8_scg.freq.vout
+        # Get frequency counts
+        python /home/rprops/DESMAN/scripts/ExtractCountFreqGenes.py ./Annotate/${MAG}-simplified_core.cogs ./ReadcountFilter/${MAG} --output_file ./Variants/${MAG}/${MAG}.freq > ./Variants/${MAG}/${MAG}.log.txt
+
+        # Variant detection
+        python /home/rprops/DESMAN/desman/Variant_Filter.py ./Variants/${MAG}/${MAG}.freq -p -o ./Variants/${MAG}/${MAG}_scg.freq -m 1.0 -f 25.0 -c -sf 0.80 -t 2.5 > ./Variants/${MAG}/${MAG}_scg.freq.vout
+
+done
 ```
 # Run DESMAN  
 * Make sure to have `gsl` and `ncbi-blast` loaded.
