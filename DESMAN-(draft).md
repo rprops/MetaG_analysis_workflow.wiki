@@ -9,59 +9,108 @@ pip install --user ipdb
 
 **Notice:** If the `AddLengths.pl` script returns wrongly formatted file e.g., not something like `contig_x 1 1293` then run `dos2unix *`
 
+These are the modules/software you will need to load: 
+
 ```
+module load prodigal ncbi-blast python-anaconda2/201607 biopython/1.60 samtools/1.5 R gsl
+```
+
+---- STEP 1 ---
+
+```
+#!/bin/bash
+
+for bin in `ls *.fna`; do
+
+MAG=${bin%.fna}
+
 # Start by removing everything after first space in header of fasta file.
-awk '{print $1}' MAG8.SU-M110-DCMD.fa > MAG8.SU-M110-DCMD-simplified.fa
+awk '{print $1}' ${MAG}.fna > ${MAG}-simplified.fna
 
 # prodigal/2.6.3
-prodigal -i MAG8.SU-M110-DCMD-simplified.fa -a MAG8.SU-M110-DCMD.faa -d MAG8.SU-M110-DCMD.genes.fa  -f gff -p single -o MAG8.SU-M110-DCMD.gff > p.out
+prodigal -i ${MAG}-simplified.fna -a ./Gene_calls/${MAG}-simplified.faa -d ./Gene_calls/${MAG}-simplified.genes.fna  -f gff -p single -o ./Gene_calls/${MAG}-simplified.gff > p.out
 
 # Have ncbi-blast and parallel loaded
 export COGSDB_DIR=/scratch/vdenef_fluxm/rprops/DESMAN/DESMAN_MAG8/rpsblast_cog_db
-/home/rprops/CONCOCT/scripts/RPSBLAST.sh -f MAG8.SU-M110-DCMD.faa -p -c 32 -r 1
+/home/rprops/CONCOCT/scripts/RPSBLAST.sh -f ./Gene_calls/${MAG}-simplified.faa -p -c 32 -r 1
 
-Now we assign COGs and genes to contigs using one of these scripts:
-
+# Now we assign COGs and genes to contigs using one of these scripts:
 # Annotate genes
-cd $COMPLEXSIMWD/Annotate
-python /home/rprops/DESMAN/scripts/ExtractCogs.py -b MAG8.out --cdd_cog_file /home/rprops/CONCOCT/scgs/cdd_to_cog.tsv -g MAG8.SU-M110-DCMD.gff > MAG8.SU-M110-DCMD.cogs
-python /home/rprops/DESMAN/scripts/ExtractGenes.py -g MAG8.SU-M110-DCMD.gff > MAG8.SU-M110-DCMD.genes
-cd ..
+python /home/rprops/DESMAN/scripts/ExtractCogs.py -b ./Gene_calls/${MAG}-simplified.out --cdd_cog_file /home/rprops/CONCOCT/scgs/cdd_to_cog.tsv -g ./Gene_calls/${MAG}-simplified.gff > ./Annotate/${MAG}-simplified.cogs
+python /home/rprops/DESMAN/scripts/ExtractGenes.py -g ./Gene_calls/${MAG}-simplified.gff > ./Annotate/${MAG}-simplified.genes
 
 # Get contig lengths
-python /home/rprops/DESMAN/scripts/Lengths.py -i MAG8.SU-M110-DCMD-simplified.fa > MAG8.SU-M110-DCMD.len
+python /home/rprops/DESMAN/scripts/Lengths.py -i ${MAG}-simplified.fna > ${MAG}-simplified.len
 
 # Split bam files
-grep ">" MAG8.SU-M110-DCMD-simplified.fa | sed 's/>//g' > MAG8.SU-M110-DCMD_contigs.txt
-/home/rprops/StrainMetaSim/scripts/AddLengths.pl MAG8.SU-M110-DCMD.len < MAG8.SU-M110-DCMD_contigs.txt > MAG8.SU-M110-DCMD_contigs.tsv
+grep ">" ${MAG}-simplified.fna | sed 's/>//g' > ${MAG}-simplified_contigs.txt
+dos2unix ${MAG}-simplified_contigs.txt
+dos2unix ${MAG}-simplified.len
+/home/rprops/StrainMetaSim/scripts/AddLengths.pl ${MAG}-simplified.len < ${MAG}-simplified_contigs.txt > ${MAG}-simplified_contigs.tsv
 
-mkdir SplitBam
-```
-Split bam files into MAG-specific bam files
-```
-#!/bin/bash
-set -e
-
-for sample_bam in `ls /scratch/vdenef_fluxm/rprops/DESMAN/metaG/vizbin_rebin_anvio_v230/map/*.sorted.bam`
-do
-        stub1=${sample_bam##*/}
-        stub=${stub1%.sorted.bam}
-        echo $stub
-        samtools view -bhL MAG8.SU-M110-DCMD_contigs.tsv $sample_bam > ./SplitBam/${stub}.sorted.MAG8.bam
 done
 ```
 
 ```
-mkdir  ReadcountFilter
-for bamfile in *.sorted.MAG8.bam
-	do
-        stub=${bamfile%.bam}
-            
-        echo $stub
+mkdir SplitBam
+mkdir ReadcountFilter
+```
 
-        (samtools index $bamfile; bam-readcount -w 1 -q 20 -l "../MAG8.SU-M110-DCMD_contigs.tsv" -f ../MAG8.SU-M110-DCMD-simplified.fa $bamfile 2> ReadcountFilter/${stub}.err > ReadcountFilter/${stub}.cnt)&
-    
-	done
+---- STEP 2 ---
+
+```
+#!/bin/bash
+set -e
+
+for contig_list in `ls *-simplified_contigs.tsv`
+do
+MAG=${contig_list%-simplified_contigs.tsv}
+for sample_bam in `ls /scratch/vdenef_fluxm/rprops/DESMAN/metaG/vizbin_rebin_anvio_v230/map/*mapped.sorted.bam`
+do
+        stub1=${sample_bam##*/}
+        stub=${stub1%.sorted.bam}
+        echo $stub
+        samtools view -bhL ${MAG}-simplified_contigs.tsv $sample_bam > ./SplitBam/${stub}.${MAG}.bam
+		done
+done
+```
+
+---- STEP 3 ---
+
+```
+#!/bin/bash
+set -e
+
+for contig_list in `ls *-simplified_contigs.tsv`
+do
+MAG=${contig_list%-simplified_contigs.tsv}
+if [ ! -d "./ReadcountFilter/${MAG}"]; then mkdir ./ReadcountFilter/${MAG}; fi
+echo $MAG
+for bamfile in `ls ./SplitBam/*.${MAG}.bam`
+        do
+        stub1=${bamfile##*/}
+        stub=${stub1%.bam}
+        echo $stub
+        (samtools index $bamfile; bam-readcount -w 1 -q 20 -l "./${MAG}-simplified_contigs.tsv" -f ./${MAG}-simplified.fna $bamfile 2> ./ReadcountFilter/${MAG}/${stub}.err > ./ReadcountFilter/${MAG}/${stub}.cnt)&
+
+done
+# Don't forget to zip .cnt files
+gzip ./SplitBam/ReadcountFilter/${MAG}/*cnt
+done
+```
+
+---- STEP 4 ---
+
+```
+# Get core COGs
+#!/bin/bash
+set -e
+
+for contig_list in `ls *-simplified_contigs.tsv`
+do
+MAG=${contig_list%-simplified_contigs.tsv}
+/home/rprops/DESMAN/scripts/SelectContigsPos.pl /home/rprops/StrainMetaSim/config/cogs.txt < ./Annotate/${MAG}-simplified.cogs > ./Annotate/${MAG}_core.cogs
+done
 ```
 
 # Variant calling
