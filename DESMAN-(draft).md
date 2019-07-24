@@ -140,8 +140,31 @@ do
 
 done
 ```
-# Run DESMAN  
+
+---- STEP 6 ---
+
+```
 * Make sure to have `gsl` and `ncbi-blast` loaded.
+#!/bin/bash
+set -e
+
+for contig_list in `ls *-simplified_contigs.tsv`
+do
+
+MAG=${contig_list%-simplified_contigs.tsv}
+echo $MAG
+varFile=./Variants/${MAG}/${MAG}_scg.freqsel_var.csv
+eFile=./Variants/${MAG}/${MAG}_scg.freqtran_df.csv
+	for g in 1 2 3 4 5 6 7 8 9 10 11 12
+		do
+			for r in 0 1 2 3 4 5 6 7 8 9
+				do
+				echo $g
+                desman $varFile -e $eFile -o ./Variants/${MAG}/${MAG}_${g}_${r} -g $g -s $r -m 1.0 > ./Variants/${MAG}/${MAG}_${g}_${r}.out
+            done
+	done
+done
+```
 
 # Format for visualization of optimal number of strains
 ```
