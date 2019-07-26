@@ -11,7 +11,7 @@ module load prodigal ncbi-blast python-anaconda2/201607 biopython/1.60 samtools/
 
 # Running the DESMAN workflow
 
-The below code assumes that all your MAGs fasta files have the .fna extension and are located in the folder where you will run the below shell scripts. In principle you can run all scripts after each other, without having to change or manually adjust anything. Step 6, where DESMAN is run is the most time intensive and can take several days per MAG (~number of variant positions). To avoid this try to run in parallel many DESMAN runs and reduce the number of strains to test for (e.g. 5 instead of 12). Time for each bootstrap can take up to 2 hours, or as little as 20 mins.
+The below code assumes that all your MAGs fasta files have the .fna extension and are located in the folder where you will run the below shell scripts. In principle you can run all scripts after each other, without having to change or manually adjust anything. Step 6, where DESMAN is run is the most time intensive and can take several days per MAG (~number of variant positions). To avoid this try to run in parallel many DESMAN runs and reduce the number of strains to test for (e.g. 5 instead of 12). Time for each replicate run can take up to 2 hours, or as little as 20 mins.
 
 ---- STEP 1 ---
 
